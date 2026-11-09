@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-command regeneration of every table and figure reported in the manuscript.
+# One-command regeneration of every table and figure reported in the manuscript,
+# including the repeated training subsets behind Table XII (step 9, about two hours on 8 cores).
 # Usage: bash scripts/reproduce_all.sh            (full pipeline, hours on 8 cores)
 #        STAGE=verify bash scripts/reproduce_all.sh  (labels + audits only, minutes)
 set -euo pipefail
@@ -44,6 +45,16 @@ echo "[8/9] figures"
 $PY scripts/make_figures.py
 $PY scripts/make_figure7.py
 
-echo "[9/9] reproducibility manifest"
+echo "[9/10] repeated training subsets (Protocols B-D, five resamples)"
+i=0
+while [ $i -lt ${SHARDS:-6} ]; do
+  RR_JOBS=${RR_JOBS:-2} OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} \
+    $PY scripts/p1_repeated_runs.py --shard "$i" --shards "${SHARDS:-6}" > "logs/p1_shard$i.log" 2>&1 &
+  i=$((i+1))
+done
+wait
+$PY scripts/p1_repeated_runs.py --merge
+
+echo "[10/10] reproducibility manifest"
 $PY scripts/build_repro_manifest.py
 echo "done — the manuscript itself is maintained outside this repository"
