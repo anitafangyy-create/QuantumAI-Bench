@@ -40,3 +40,7 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# P1 shard intermediates (regenerate with scripts/p1_repeated_runs.py)
+results/evaluation/_rr_part_*.csv
+results/evaluation/_rr_circ_*.npz
