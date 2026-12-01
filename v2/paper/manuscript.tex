@@ -156,10 +156,10 @@ under four defensible timing conventions, per-program retraining puts the two
 tree ensembles at $K\!=\!16$--$22$ when the pipeline is synthesis-free and
 $K\!=\!17$--$24$ when it still runs the decomposition, with XGBoost an order
 of magnitude lower and ridge lower still, ten-program amortisation at
-$K\!=\!2$--$4$, and $K\!=\!1$ at $\ge\!100$ programs for the tree ensembles
-(ridge reaches $K\!=\!1$ already at $N\!=\!10$ on the synthesis-free pipeline);
-decomposition reuse is never beaten by the decomposition-aware surrogate under
-any of them. The
+$K\!=\!2$--$4$; $K\!=\!1$ at $\ge\!100$ programs is a threshold for the tree
+ensembles only, and the sole earlier $K\!=\!1$ is ridge at $N\!=\!10$ on the
+synthesis-free pipeline, not on the decomposition-informed one. Decomposition
+reuse is never beaten by the decomposition-aware surrogate under any of them. The
 contribution is therefore an
 applicability condition rather than a model: a synthesis-free structural
 surrogate is useful for screening many error-correcting-code configurations of

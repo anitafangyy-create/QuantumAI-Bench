@@ -254,12 +254,15 @@ def main() -> int:
                 if norm(stale) in tex_norm:
                     problems.append(
                         f"EXP-09b: merged pipeline interval still in text ({stale})")
-            # Abstract must scope K=1 at N>=100 to the tree ensembles; ridge
-            # already reaches K=1 at N=10 on the synthesis-free pipeline.
-            if "ridge" not in tex_norm or "alreadyat" not in tex_norm:
+            # Abstract must scope K=1 at N>=100 to the tree ensembles and
+            # state that the sole earlier K=1 is ridge at N=10 on the
+            # synthesis-free pipeline only -- not a general threshold.
+            abstract_k1 = ("thresholdforthetreeensemblesonly",
+                           "thesoleearlierk=1isridgeatn=10onthesynthesis-freepipeline,notonthedecomposition-informedone")
+            if not all(frag in tex_norm for frag in abstract_k1):
                 problems.append(
-                    "EXP-09b: abstract must state ridge reaches K=1 at N=10 "
-                    "(synthesis-free) rather than only at N>=100")
+                    "EXP-09b: abstract must scope K=1@N>=100 to tree ensembles "
+                    "and name ridge as the sole earlier K=1 (N=10, synthesis-free only)")
 
             # The generated band table must agree cell by cell with the CSV.
             tbl = V2 / "paper" / "tables" / "tab-v2-breakeven-band.tex"
@@ -334,9 +337,12 @@ def main() -> int:
                        "not what coverage a new corpus would receive",
                        "no cell is below 50%",
                        "an order of magnitude lower and ridge lower still",
-                       # The abstract now scopes K=1@N>=100 to trees and
-                       # credits ridge at N=10 on the synthesis-free tier.
-                       "ridge reaches k=1 already at n=10 on the synthesis-free pipeline"]
+                       # The abstract now scopes K=1@N>=100 to trees and names
+                       # ridge as the sole earlier K=1, synthesis-free only.
+                       "threshold for the tree ensembles only",
+                       # pypdf interleaves the corresponding-author footnote
+                       # after "decomposition-informed", so stop before it.
+                       "the sole earlier k=1 is ridge at n=10 on the synthesis-free pipeline, not on the decomposition-informed"]
             absent = ["calibrated 95%", "cell transfers",
                       "between k=16 and k=24", "16-24 rather than"]
             for frag in present:
