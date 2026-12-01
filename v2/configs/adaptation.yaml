@@ -1,0 +1,21 @@
+stage: EXP-03
+target_source: qcircuitbench
+test_fraction_of_target: 0.2
+test_split_seed: 2026
+test_set_frozen_before_sampling: true
+sampling_unit: circuit_id
+ratios: [0.0, 0.01, 0.05, 0.10, 0.20]
+seeds: [11, 22, 33, 44, 55]
+models: [rf, hgb, xgb]
+methods: [zero_shot, target_augmentation, mixed_source, target_only]
+calibration_weight: 5.0
+tree_model_note: >-
+  For RF/HGB, target_augmentation and mixed_source are retraining with and
+  without calibration up-weighting; they are NOT gradient fine-tuning.
+primary_metric: mdale_clipped
+feature_tiers: [raw22, full28]
+tier_note: >-
+  raw22 = synthesis-free descriptors only (honest transfer setting).
+  full28 = raw22 + 6 post-decomposition descriptors, which encode much of the
+  target and are expensive to compute; its near-zero error is a sanity check,
+  not generalisation evidence. Both tiers are always reported side by side.

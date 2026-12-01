@@ -1,0 +1,19 @@
+stage: EXP-01
+primary_metric: mdale
+secondary_metrics: [mdape_pct, f10_rate, u10_rate]
+definitions:
+  mdape_pct: 100 * median(|y_pred - y_true| / y_true), over y_true > 0
+  mdale: median(|log10(y_pred) - log10(y_true)|), over y_true > 0 and y_pred > 0
+  f10_rate: fraction with y_pred/y_true > 10 or < 0.1, over y_true > 0
+  u10_rate: fraction with y_pred < y_true/10
+  mdale_eps: epsilon-shifted sensitivity variant only, eps = 1e-9
+zero_policy: >-
+  Zero predictions are never silently dropped; they are reported via
+  zero_prediction_rate, positive_target_coverage and zero-class confusion,
+  and count as factor-of-10 failures in f10_rate.
+grouped_seeds: 5
+scale_threshold: 16
+feature_tier: full
+n_boot: 2000
+bootstrap_cluster: circuit_id
+bootstrap_rule: circuits drawn k times contribute k separate clusters; never de-duplicated

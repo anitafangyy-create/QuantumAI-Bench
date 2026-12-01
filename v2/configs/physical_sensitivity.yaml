@@ -1,0 +1,28 @@
+stage: EXP-05
+baseline_grid_preserved: true
+baseline_configs: 27
+p_grid: [0.0001, 0.00025, 0.0005, 0.001, 0.002]
+logical_error_budget_grid: [0.01, 0.001, 0.000001, 0.000000001, 0.000000000001]
+factory_models:
+  baseline_15_patch:
+    patch_count: 15
+    source: V1 qec_resources.py 15-to-1 distillation
+  alternative_8_patch:
+    patch_count: 8
+    source: parametric lower-overhead sensitivity variant, NOT a published factory
+physical_model_inputs: [circuit_features, log_epsilon, log_p, log_budget, factory_patches]
+models: [ridge, rf, hgb]
+max_train_rows: 400000      # circuit-level subsample; 0 = full 1.1M-row grid
+splits:
+  grouped_by_circuit: circuit-level 70/30
+  heldout_config_extremes: p=2e-3 and budget=1e-2 excluded from training
+metrics: [mdale, mdape_pct, f10_rate, u10_rate, spearman_mean, kendall_tau_mean, worst_relative_underestimate_pct]
+consistency_checks:
+  - tighter_budget_never_lowers_code_distance
+  - higher_p_never_lowers_physical_qubits
+  - larger_factory_never_lowers_physical_qubits
+  - runtime_equals_rounds_times_d_times_cycle
+applicability_note: >-
+  The analytic threshold-scaling model is calibrated near p/p_th <= 0.1;
+  p=2e-3 gives p/p_th=0.2 and is flagged as an extrapolation of the proxy,
+  not a hardware-validated operating point.

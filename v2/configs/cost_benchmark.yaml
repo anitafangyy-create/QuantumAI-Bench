@@ -1,0 +1,26 @@
+stage: EXP-04
+n_circuits: 300
+repeats: 5
+max_angles_per_circuit: 48
+training_amortisation_circuits: 1000
+stratification: [source, num_qubits_bin]
+warmup: true
+timing: [wall_clock, per_stage, tracemalloc_peak]
+epsilon_levels: [0.001, 0.000001, 0.000000001]
+p_grid: [0.0001, 0.00025, 0.0005, 0.001, 0.002]
+budget_grid: [0.01, 0.001, 0.000001, 0.000000001, 0.000000000001]
+factory_patches: [15, 8]
+K_values: [1, 10, 27, 100, 150]
+batch_workload_calls: 500
+independent_config_note: >-
+  3 eps x 5 p x 5 budget x 2 factory = 150 physically distinct configurations.
+  K=500 is a repeated batch workload and is never reported as 500 independent
+  configuration points.
+measurement_note: >-
+  K<=27 executed end-to-end from measured stages; K>27 modelled from measured
+  per-stage times with the linearity assumption checked at small K.
+pipelines:
+  A_full: K x (decompose + account)
+  B_reuse: 1 x decompose + K x account
+  C_surrogate_raw: raw features + amortised training + K x inference
+  C_surrogate_full: raw features + decompose + amortised training + K x inference

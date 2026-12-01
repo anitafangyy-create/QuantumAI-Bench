@@ -1,0 +1,22 @@
+stage: EXP-06
+target_source: qcircuitbench
+source_source: MQT_Bench
+split_unit: family_coarse          # calibration/test families never overlap
+family_coarse_rule: strip trailing _n<digits> from algorithm label
+test_family_fraction: 0.30          # share of target circuits held out as test families
+ratios: [0.0, 0.001, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+models: [ridge, rf, hgb, xgb, mlp_gpu]
+methods: [zero_shot, target_only, target_augmentation, mixed_source]
+calibration_weight: 5.0
+feature_tiers: [raw22]
+full28_note: >-
+  The full28 upper-bound sanity check already exists in the frozen EXP-03 run;
+  EXP-06 reports the synthesis-free raw22 tier under family isolation.
+target: logical_t_count
+primary_metric: mdale_clipped
+minimum_calibration_circuits: 50
+baseline_note: >-
+  Circuit-level-disjoint baseline numbers are read from the frozen EXP-03 run;
+  its test and calibration circuits share algorithm families, so the
+  EXP-06 vs EXP-03 contrast isolates the family-leakage channel.
