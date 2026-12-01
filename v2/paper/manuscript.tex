@@ -60,7 +60,7 @@ and Computational Applicability}
   Quantum Computing; this is the author's version, and the volume, article
   number and DOI are assigned by ACM at production time.}
 
-\author{ZHANG Zhenyu}
+\author{ZHANG ZHENYU}
 \affiliation{%
   \institution{Foundinals Lab (Meta Strategy Limited)}
   \streetaddress{Level 6, Core E, Cyberport 3, 100 Cyberport Road, Pok Fu Lam}
@@ -69,16 +69,6 @@ and Computational Applicability}
   \postcode{999077}
 }
 \email{j@metastrategy.ltd}
-
-\author{Ernest Zheng}
-\affiliation{%
-  \institution{CAS Cold Atom Technology}
-  \streetaddress{Science Park W Ave, Tai Po District}
-  \city{Hong Kong}
-  \country{China}
-  \postcode{999077}
-}
-\email{ernest@cascoldatom.com}
 
 % --- CCS 2012 descriptors ---
 \begin{CCSXML}
@@ -166,9 +156,10 @@ under four defensible timing conventions, per-program retraining puts the two
 tree ensembles at $K\!=\!16$--$22$ when the pipeline is synthesis-free and
 $K\!=\!17$--$24$ when it still runs the decomposition, with XGBoost an order
 of magnitude lower and ridge lower still, ten-program amortisation at
-$K\!=\!2$--$4$, and
-$K\!=\!1$ only at $\ge\!100$ programs; decomposition reuse is never beaten by
-the decomposition-aware surrogate under any of them. The
+$K\!=\!2$--$4$, and $K\!=\!1$ at $\ge\!100$ programs for the tree ensembles
+(ridge reaches $K\!=\!1$ already at $N\!=\!10$ on the synthesis-free pipeline);
+decomposition reuse is never beaten by the decomposition-aware surrogate under
+any of them. The
 contribution is therefore an
 applicability condition rather than a model: a synthesis-free structural
 surrogate is useful for screening many error-correcting-code configurations of
@@ -1256,7 +1247,8 @@ worst-family coverage can collapse for weak models, and interval widths are too
 large for capacity decisions (\cref{sec:physical,sec:topk}). (vii)~The real-cost break-even is
 a model, not an end-to-end measurement: it combines EXP-04 stage medians with
 model timings from one eight-core host, and the four timing conventions we
-enumerate move the tree-model threshold between $K=16$ and $K=24$
+enumerate move the tree-model threshold to $K\!=\!16$--$22$ on the synthesis-free
+pipeline and $K\!=\!17$--$24$ on the decomposition-informed one
 (\cref{sec:cost}). That experiment was not repeated on a second host, so we make
 no claim about how the absolute thresholds behave across hardware; what the
 enumeration does show is that the \emph{ordering} of the pipelines is unchanged

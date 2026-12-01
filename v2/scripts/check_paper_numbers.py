@@ -21,6 +21,37 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+
+def norm(text: str) -> str:
+    """Canonicalise a TeX/PDF excerpt so a claim cannot hide behind notation.
+
+    The same sentence renders as ``between $K=16$ and $K=24$`` in the source
+    and ``between 𝐾 = 16 and 𝐾 = 24`` in the extracted PDF. Matching raw
+    substrings let a retracted merged-pipeline interval survive both checks,
+    so strip TeX spacing, map math-italic glyphs, dashes and whitespace.
+    """
+    # pypdf renders math italics as code points U+1D400..U+1D453. Fold every
+    # mathematical letter to its ASCII base rather than hard-coding K/N only.
+    import unicodedata
+    folded = []
+    for ch in text:
+        name = unicodedata.name(ch, "")
+        if name.startswith("MATHEMATICAL ITALIC "):
+            base = name.rsplit(" ", 1)[-1]
+            if len(base) == 1 and base.isalpha():
+                ch = base
+        folded.append(ch)
+    text = "".join(folded)
+    replacements = {
+        "\\!": "", "\\,": "", "$": "", "\\ ": "",
+        "\u2013": "-", "\u2014": "-", "\u2212": "-",
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+    text = text.replace("--", "-")
+    return "".join(text.split()).lower()
+
+
 ROOT = Path(__file__).resolve().parents[2]
 V2 = ROOT / "v2"
 V2RES = V2 / "results"
@@ -197,6 +228,12 @@ def main() -> int:
                 ("ridge band, decomposition-informed pipeline, N=1",
                  band(["ridge"], "C_surrogate_full", 1)),
             ]
+            # Compare each per-model/per-pipeline band against the prose with
+            # norm(): the paper writes them as ``$K\!=\!16$--$22$`` but a
+            # rewrite may use ``K=16--22`` or en dashes, and either should be
+            # accepted. We still require the exact aggregate range for THAT
+            # model+pipeline, so an interval cannot be silently reassigned.
+            tex_norm = norm(tex)
             for label, b in bands:
                 if b == "absent":
                     problems.append(f"EXP-09b: no row for {label}")
@@ -204,20 +241,25 @@ def main() -> int:
                     problems.append(f"EXP-09b: unexpected 'never' for {label}")
                 else:
                     lo, hi = b
-                    quoted = f"$K\\!=\\!{lo}$--${hi}$"
-                    forms = {quoted}
-                    if lo == hi:
-                        forms.add(f"$K\\!=\\!{lo}$")
-                    if not any(f in tex for f in forms):
+                    forms = {f"k={lo}-{hi}", f"k={lo}"} if lo == hi else {
+                        f"k={lo}-{hi}"}
+                    if not any(norm(f) in tex_norm for f in forms):
                         problems.append(
                             f"EXP-09b {label} is {lo}--{hi} in the frozen "
-                            f"envelope but {quoted} is not quoted in the text")
+                            f"envelope but no form of that range is in the text")
             # The merged interval must not be presented as a tree-model claim.
-            for stale in ("$K\\!=\\!16$--$24$",
-                          "16$ and $K\\!=\\!24"):
-                if stale in tex:
+            # norm() makes this catch both ``between $K=16$ and $K=24$`` and
+            # ``$K\!=\!16$--$24$`` (the two ways the merged claim was written).
+            for stale in ("between k=16 and k=24", "k=16-24"):
+                if norm(stale) in tex_norm:
                     problems.append(
                         f"EXP-09b: merged pipeline interval still in text ({stale})")
+            # Abstract must scope K=1 at N>=100 to the tree ensembles; ridge
+            # already reaches K=1 at N=10 on the synthesis-free pipeline.
+            if "ridge" not in tex_norm or "alreadyat" not in tex_norm:
+                problems.append(
+                    "EXP-09b: abstract must state ridge reaches K=1 at N=10 "
+                    "(synthesis-free) rather than only at N>=100")
 
             # The generated band table must agree cell by cell with the CSV.
             tbl = V2 / "paper" / "tables" / "tab-v2-breakeven-band.tex"
@@ -281,22 +323,28 @@ def main() -> int:
             print("note: pypdf not installed, PDF/source freshness not checked")
         else:
             import re as _re
-            flat = _re.sub(r"\s+", " ",
-                           "\n".join(pg.extract_text() or ""
-                                     for pg in PdfReader(str(pdf)).pages)).lower()
-            present = ["17\u201324 when it still runs the decomposition",
-                       "ten-program amortisation at",
+            flat = "\n".join(pg.extract_text() or ""
+                             for pg in PdfReader(str(pdf)).pages)
+            flat_norm = norm(flat)
+            present = ["17-24 when it still runs the decomposition",
+                       # The abstract splits across a page here and pypdf
+                       # interleaves the footnote, so check the two halves
+                       # separately rather than the contiguous phrase.
+                       "ten-program", "amortisationatk=2-4",
                        "not what coverage a new corpus would receive",
                        "no cell is below 50%",
-                       "an order of magnitude lower and ridge lower still"]
+                       "an order of magnitude lower and ridge lower still",
+                       # The abstract now scopes K=1@N>=100 to trees and
+                       # credits ridge at N=10 on the synthesis-free tier.
+                       "ridge reaches k=1 already at n=10 on the synthesis-free pipeline"]
             absent = ["calibrated 95%", "cell transfers",
-                      "between k =16 and k =24", "16\u201324 rather than"]
+                      "between k=16 and k=24", "16-24 rather than"]
             for frag in present:
-                if frag.lower() not in flat:
+                if norm(frag) not in flat_norm:
                     problems.append(
                         f"PDF is stale: edited sentence absent ({frag[:48]}...)")
             for frag in absent:
-                if frag.lower() in flat:
+                if norm(frag) in flat_norm:
                     problems.append(
                         f"PDF still carries a retracted claim ({frag})")
 

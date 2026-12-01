@@ -15,13 +15,14 @@ Scopus Q1, 中科院 3 区 (大类) / 4 区 (小类). Indexed ESCI + Scopus (not
       `\affiliation` / `\email` / `\authornote{Corresponding author.}`.
   - Yuanyuan Fang¹* — Guangdong Provincial Key Laboratory of Integrated
     Communication, Sensing and Computation for Ubiquitous Internet of Things,
-    HKUST (GZ), Guangzhou 511400, China — yfang171@connect.hkust-gz.edu.cn
-  - ZHANG Zhenyu² — Foundinals Lab (Meta Strategy Limited), Level 6, Core E,
+    HKUST (GZ), The Hong Kong University of Science and Technology (Guangzhou),
+    Guangzhou 511400, China — yfang171@connect.hkust-gz.edu.cn (corresponding)
+  - ZHANG ZHENYU² — Foundinals Lab (Meta Strategy Limited), Level 6, Core E,
     Cyberport 3, 100 Cyberport Road, Pok Fu Lam, Hong Kong 999077, China —
     j@metastrategy.ltd
-  - Ernest Zheng³ — CAS Cold Atom Technology, Science Park W Ave, Tai Po
-    District, Hong Kong 999077, China — ernest@cascoldatom.com
-- [ ] Add ORCID if required (optional).
+  - Third author (Ernest Zheng) removed at the author's instruction (2026-12-01);
+    no author-contribution statement in the body needed updating.
+- [x] No ORCID — author confirmed none (2026-12-01).
 - [x] Confirmed 2026-11-11: HKUST / HKUST-GZ is in **ACM Open** → OA fee **$0** (free).
 - [x] Single-blind: keep author names. (No anonymous toggle needed for ACM TQC.)
 
@@ -29,17 +30,18 @@ Scopus Q1, 中科院 3 区 (大类) / 4 区 (小类). Indexed ESCI + Scopus (not
 - [x] Switched from `article` to `\documentclass[acmsmall]{acmart}`; added
       `\acmJournal{TQC}`, `\acmYear/Volume/Number/Article/Month` placeholders,
       CCS 2012 descriptors, `\keywords`, and `\bibliographystyle{ACM-Reference-Format}`.
-- [x] Compile check passed (2026-11-11, Bash restored): `pdflatex → bibtex →
+- [x] Compile check passed (2026-12-01, latest recompile): `pdflatex → bibtex →
       pdflatex × 2` yields **0 undefined citations / 0 undefined references**;
-      `manuscript.pdf` (8 pp) regenerated. Only non-blocking warnings remain
-      (acmart image-alt-text hint, fancyhdr headheight).
-- [ ] Journal has no hard page limit; current draft ~8 pp. Expand Discussion /
-      per-experiment methodology to 10–14 pp for stronger standing if desired
-      (numbers unchanged).
+      `manuscript.pdf` (**21 pp**, 723003 bytes) regenerated from the current
+      `manuscript.tex`. Only non-blocking warnings remain (acmart image-alt-text
+      hint, fancyhdr headheight).
+- [x] Journal has no hard page limit; the current draft is 21 pp with full
+      per-experiment methodology, Discussion, threats to validity and
+      reproducibility statement. No expansion is pending.
 
 ## 3. Acknowledgements & funding
-- [ ] Add funding statement, compute-credit acknowledgement (Seetacloud GPU used
-      for EXP-00..EXP-05), and any dataset-licence notes.
+- [x] No acknowledgements and no grant/funding number — author confirmed none
+      (2026-12-01). No funding statement added to the manuscript.
 
 ## 4. Reproducibility artifacts
 - [ ] Upload the frozen `V1_FREEZE_MANIFEST.sha256` and the `v2/results/*`
@@ -50,6 +52,8 @@ Scopus Q1, 中科院 3 区 (大类) / 4 区 (小类). Indexed ESCI + Scopus (not
 ## 5. Pre-submission checklist
 - [x] All numbers traced to `v2/paper/main_results.yaml`; `V2_REPORTING.json`
       `validation_problems` == empty (verified on GPU run).
+- [x] `.venv/bin/python v2/scripts/check_paper_numbers.py` PASS (2026-12-01),
+      including PDF/source freshness; PDF mtime is later than `manuscript.tex`.
 - [ ] Figures regenerated from frozen results.
 - [ ] `full28` vs `raw22` tier always distinguished.
 - [x] No V1 log-ratio metric (28.31% / 24.19%) quoted as MdAPE anywhere.
