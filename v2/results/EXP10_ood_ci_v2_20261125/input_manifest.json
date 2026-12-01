@@ -1,0 +1,14 @@
+{
+  "v2/results/EXP01_metric_audit_v2_20261110/metrics_by_protocol.csv": {
+    "sha256": "490e32a71c46cb7c50c392d214e1a3ce82abc276f752f64f166cde11ffae79e3",
+    "bytes": 8193
+  },
+  "v2/results/EXP01_metric_audit_v2_20261110/bootstrap_ci.csv": {
+    "sha256": "9af2cf7c2223d31e8c63a179f572ebee8adeb26830f30770a54b3f52a1b6fee0",
+    "bytes": 2004
+  },
+  "v2/results/EXP01_metric_audit_v2_20261110/predictions_all.parquet": {
+    "sha256": "e1cf760e6123b27b2ced14aa2cc83ad7231c66dd91c6432bab828830530c4de8",
+    "bytes": 10685809
+  }
+}

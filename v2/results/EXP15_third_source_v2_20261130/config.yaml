@@ -1,0 +1,23 @@
+config:
+  target: logical_t_count
+  tiers:
+  - raw22
+  - full28
+  pairs:
+  - - MQT->QCB
+    - MQT_Bench
+    - qcircuitbench
+  - - MQT->QASMBench
+    - MQT_Bench
+    - QASMBench
+  - - QCB->QASMBench
+    - qcircuitbench
+    - QASMBench
+  - - QASMBench->MQT
+    - QASMBench
+    - MQT_Bench
+  - - QASMBench->QCB
+    - QASMBench
+    - qcircuitbench
+  third_source: QASMBench (static, <=60 qubits)
+stage: EXP-15 three-source cross-transfer matrix

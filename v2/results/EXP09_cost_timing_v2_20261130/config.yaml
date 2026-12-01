@@ -1,0 +1,17 @@
+config:
+  target: logical_t_count
+  feature_tier: full28
+  k_grid:
+  - 1
+  - 10
+  - 27
+  - 100
+  - 150
+  amortisation:
+  - 1
+  - 10
+  - 100
+  - 1000
+  n_fit_repeats: 10
+  n_predict_repeats: 20
+stage: 'EXP-09 supplement: repeated timing and cost split'

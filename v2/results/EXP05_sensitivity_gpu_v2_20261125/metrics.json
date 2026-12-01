@@ -1,0 +1,20 @@
+{
+  "models": [
+    "ridge",
+    "rf",
+    "hgb",
+    "xgb",
+    "mlp_gpu"
+  ],
+  "n_label_rows": 1125300,
+  "n_feasible_rows": 399958,
+  "n_circuits": 2715,
+  "n_prediction_rows": 5188640,
+  "reproduction_hgb": {
+    "n_compared": 3112704,
+    "max_abs_rel_diff": 79839086.04899897,
+    "median_abs_rel_diff": 0.015442190235285438,
+    "prediction_spearman": 0.9876860460342987
+  },
+  "caveat": "GPU supplement to the frozen EXP-05 physical-layer run. The partition, feasible set and circuit subsampling (seed 42) reproduce EXP-05; ridge/rf/hgb are refit on that partition, xgb and mlp_gpu are new back-ends. runtime_seconds remains the analytic proxy label, not a measured hardware runtime."
+}

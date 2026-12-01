@@ -1,0 +1,18 @@
+08:28:09 loaded 1037728 frozen hgb predictions from EXP-05
+08:28:10   full28/grouped_by_circuit/physical_qubits: coverage=0.909 width=0.153 dex point U10=0.000 upper U10=0.000
+08:28:10   full28/grouped_by_circuit/runtime_seconds: coverage=0.911 width=7.126 dex point U10=0.149 upper U10=0.000
+08:28:10   full28/heldout_config_extremes/physical_qubits: coverage=0.898 width=0.740 dex point U10=0.000 upper U10=0.000
+08:28:10   full28/heldout_config_extremes/runtime_seconds: coverage=0.900 width=8.396 dex point U10=0.117 upper U10=0.000
+08:28:10   raw22/grouped_by_circuit/physical_qubits: coverage=0.890 width=0.390 dex point U10=0.002 upper U10=0.000
+08:28:11   raw22/grouped_by_circuit/runtime_seconds: coverage=0.915 width=7.177 dex point U10=0.196 upper U10=0.000
+08:28:11   raw22/heldout_config_extremes/physical_qubits: coverage=0.900 width=0.744 dex point U10=0.000 upper U10=0.000
+08:28:11   raw22/heldout_config_extremes/runtime_seconds: coverage=0.899 width=8.394 dex point U10=0.159 upper U10=0.000
+08:28:36 loaded 1037728 frozen hgb predictions from EXP-05
+08:28:37   full28/grouped_by_circuit/physical_qubits: coverage=0.909 width=0.153 dex point U10=0.000 upper U10=0.000
+08:28:37   full28/grouped_by_circuit/runtime_seconds: coverage=0.911 width=7.126 dex point U10=0.149 upper U10=0.000
+08:28:37   full28/heldout_config_extremes/physical_qubits: coverage=0.898 width=0.740 dex point U10=0.000 upper U10=0.000
+08:28:37   full28/heldout_config_extremes/runtime_seconds: coverage=0.900 width=8.396 dex point U10=0.117 upper U10=0.000
+08:28:37   raw22/grouped_by_circuit/physical_qubits: coverage=0.890 width=0.390 dex point U10=0.002 upper U10=0.000
+08:28:37   raw22/grouped_by_circuit/runtime_seconds: coverage=0.915 width=7.177 dex point U10=0.196 upper U10=0.000
+08:28:37   raw22/heldout_config_extremes/physical_qubits: coverage=0.900 width=0.744 dex point U10=0.000 upper U10=0.000
+08:28:37   raw22/heldout_config_extremes/runtime_seconds: coverage=0.899 width=8.394 dex point U10=0.159 upper U10=0.000

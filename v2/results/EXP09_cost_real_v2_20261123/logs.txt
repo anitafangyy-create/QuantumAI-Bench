@@ -1,0 +1,8 @@
+08:28:57 EXP-04 stage medians: parse_time=0.00449, transpile_time=0.00561, raw_feature_time=0.01404, decompose_time=0.08670, accounting_time=0.00002, inference_time=0.00002, model_training_time=0.00002
+08:28:57 real model times:
+  model  fit_seconds_median  predict_total_seconds_median  n_test_rows  predict_seconds_per_row
+    hgb             1.59539                       0.47696       168372                      0.0
+mlp_gpu             1.41468                       0.08077       168372                      0.0
+     rf             1.39531                       0.32800       168372                      0.0
+  ridge             0.10177                       0.15005       168372                      0.0
+    xgb             0.70211                       0.23667       168372                      0.0

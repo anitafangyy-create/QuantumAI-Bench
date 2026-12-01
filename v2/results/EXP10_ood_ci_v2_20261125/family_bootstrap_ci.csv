@@ -1,0 +1,16 @@
+protocol,target,model,metric,n_boot,cluster,seed,estimate,ci_lower,ci_upper,n_families
+crosssrc,logical_t_count,hgb,mdape_pct,2000,algorithm_family,42,64.17117986115767,32.249347147018355,395.85149443192057,84
+crosssrc,logical_t_count,hgb,mdale_clipped,2000,algorithm_family,42,0.3271038082813711,0.16908651552246656,0.695351626307136,84
+crosssrc,logical_t_count,hgb,f10_rate,2000,algorithm_family,42,0.1927370959678285,0.08185162736022335,0.2307625305586447,84
+crosssrc,logical_t_count,mlp_gpu,mdape_pct,2000,algorithm_family,42,1783.8654062453425,158.1665441510765,9755.137788616676,84
+crosssrc,logical_t_count,mlp_gpu,mdale_clipped,2000,algorithm_family,42,1.5873897858741088,1.5831240642096496,1.993662682940218,84
+crosssrc,logical_t_count,mlp_gpu,f10_rate,2000,algorithm_family,42,0.7392890530466367,0.6902805161068089,0.8743779698180649,84
+crosssrc,logical_t_count,rf,mdape_pct,2000,algorithm_family,42,96.1775617421283,12.208409010923187,764.9745391336716,84
+crosssrc,logical_t_count,rf,mdale_clipped,2000,algorithm_family,42,0.3362210969983554,0.05654708047131418,0.9370033240237847,84
+crosssrc,logical_t_count,rf,f10_rate,2000,algorithm_family,42,0.2935902628234256,0.25218926718081586,0.43195759584249105,84
+crosssrc,logical_t_count,ridge,mdape_pct,2000,algorithm_family,42,66490.6091734445,3397.3298386442743,124263.38512345983,84
+crosssrc,logical_t_count,ridge,mdale_clipped,2000,algorithm_family,42,2.8234129878532803,1.5437364328932364,3.0946925348606262,84
+crosssrc,logical_t_count,ridge,f10_rate,2000,algorithm_family,42,0.9612425510201175,0.8811609435463456,0.986982987959422,84
+crosssrc,logical_t_count,xgb,mdape_pct,2000,algorithm_family,42,205.965055779421,26.360863447860012,1235.6432678742353,84
+crosssrc,logical_t_count,xgb,mdale_clipped,2000,algorithm_family,42,0.4856718286097896,0.1328913124119051,1.1256904794492841,84
+crosssrc,logical_t_count,xgb,f10_rate,2000,algorithm_family,42,0.38290429459282416,0.2871247056712558,0.6533523395328951,84

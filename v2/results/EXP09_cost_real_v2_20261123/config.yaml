@@ -1,0 +1,14 @@
+config:
+  K_grid:
+  - 1
+  - 10
+  - 27
+  - 100
+  - 150
+  amortisation:
+  - 1
+  - 10
+  - 100
+  - 1000
+  target: logical_t_count
+stage: EXP-09

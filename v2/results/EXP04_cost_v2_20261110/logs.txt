@@ -1,0 +1,18 @@
+09:25:38 EXP-04 start: real per-stage timing, no synthetic speedups
+09:25:38 cost sample: 300 circuits (51 MQT / 249 QCB)
+09:28:36   repeat 1/5 done (178s)
+09:31:33   repeat 2/5 done (355s)
+09:34:32   repeat 3/5 done (534s)
+09:37:31   repeat 4/5 done (713s)
+09:40:27   repeat 5/5 done (889s)
+09:40:27 successful measurements: 1500 / 1500
+09:40:27 extended legal independent configurations: 150 (3 eps x 5 p x 5 budget x 2 factory)
+09:54:57 EXP-04 start: real per-stage timing, no synthetic speedups
+09:54:57 cost sample: 300 circuits (51 MQT / 249 QCB)
+09:58:22   repeat 1/5 done (205s)
+10:01:47   repeat 2/5 done (410s)
+10:05:14   repeat 3/5 done (617s)
+10:08:38   repeat 4/5 done (821s)
+10:12:03   repeat 5/5 done (1026s)
+10:12:03 successful measurements: 1500 / 1500
+10:12:03 extended legal independent configurations: 150 (3 eps x 5 p x 5 budget x 2 factory)

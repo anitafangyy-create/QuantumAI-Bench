@@ -1,0 +1,10 @@
+config:
+  alpha: 0.1
+  calibration_fraction: 0.5
+  seed: 42
+  calibration_unit: circuit_id
+  group_dimensions:
+  - physical_error_rate
+  - logical_error_budget
+  - factory_id
+stage: EXP-13 physical-resource group reliability

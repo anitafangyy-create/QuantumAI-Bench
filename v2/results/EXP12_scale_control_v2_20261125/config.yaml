@@ -1,0 +1,11 @@
+config:
+  target: logical_t_count
+  seed: 0
+  n_boot: 200
+  variants:
+  - M0_qubits
+  - M1_scale
+  - M2_graph
+  - M3_gatetype
+  - M4_full_raw22
+stage: EXP-12

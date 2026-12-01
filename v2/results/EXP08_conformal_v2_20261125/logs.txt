@@ -1,0 +1,9 @@
+03:51:17 loaded 1037728 frozen hgb predictions from EXP-05
+03:51:17   full28/grouped_by_circuit/physical_qubits: row cov=0.995 circuit cov=0.887 worst=0.995 width=0.474 dex point U10=0.000 upper U10=0.000
+03:51:17   full28/grouped_by_circuit/runtime_seconds: row cov=0.995 circuit cov=0.919 worst=0.995 width=7.687 dex point U10=0.149 upper U10=0.000
+03:51:18   full28/heldout_config_extremes/physical_qubits: row cov=0.993 circuit cov=0.896 worst=0.993 width=0.971 dex point U10=0.000 upper U10=0.000
+03:51:18   full28/heldout_config_extremes/runtime_seconds: row cov=0.994 circuit cov=0.881 worst=0.994 width=8.627 dex point U10=0.117 upper U10=0.000
+03:51:18   raw22/grouped_by_circuit/physical_qubits: row cov=0.963 circuit cov=0.907 worst=0.953 width=0.821 dex point U10=0.002 upper U10=0.000
+03:51:18   raw22/grouped_by_circuit/runtime_seconds: row cov=0.990 circuit cov=0.956 worst=0.990 width=7.653 dex point U10=0.196 upper U10=0.000
+03:51:18   raw22/heldout_config_extremes/physical_qubits: row cov=0.989 circuit cov=0.893 worst=0.988 width=1.012 dex point U10=0.000 upper U10=0.000
+03:51:18   raw22/heldout_config_extremes/runtime_seconds: row cov=0.995 circuit cov=0.879 worst=0.995 width=8.627 dex point U10=0.159 upper U10=0.000

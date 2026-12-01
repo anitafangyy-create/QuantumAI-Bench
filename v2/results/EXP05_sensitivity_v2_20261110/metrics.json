@@ -1,0 +1,238 @@
+{
+  "n_sensitivity_configs": 50,
+  "n_label_rows": 1125300,
+  "p_grid": [
+    0.0001,
+    0.00025,
+    0.0005,
+    0.001,
+    0.002
+  ],
+  "budget_grid": [
+    0.01,
+    0.001,
+    1e-06,
+    1e-09,
+    1e-12
+  ],
+  "factories": {
+    "baseline_15_patch": {
+      "patch_count": 15,
+      "resource_formula": "2*d^2*(logical_qubits + n_factories*15)",
+      "assumption_source": "V1 qec_resources.py, 15-to-1 distillation"
+    },
+    "alternative_8_patch": {
+      "patch_count": 8,
+      "resource_formula": "2*d^2*(logical_qubits + n_factories*8)",
+      "assumption_source": "parametric lower-overhead factory variant; NOT a published factory, sensitivity axis only"
+    }
+  },
+  "model_applicability": "p=2e-3 is within the analytic model's p/p_th=0.2 regime; the 8-patch factory is a parametric sensitivity variant, not a published distillation protocol",
+  "consistency": [
+    {
+      "check": "tighter_budget_never_lowers_code_distance",
+      "n_groups": 45012,
+      "violations": 0,
+      "total_comparisons": 180048
+    },
+    {
+      "check": "higher_p_never_lowers_physical_qubits",
+      "n_groups": 45012,
+      "violations": 0,
+      "total_comparisons": 180048
+    },
+    {
+      "check": "larger_factory_never_lowers_physical_qubits",
+      "n_groups": 22506,
+      "violations": 0,
+      "total_comparisons": 22506
+    },
+    {
+      "check": "runtime_equals_rounds_times_d_times_cycle",
+      "n_groups": 1105200,
+      "violations": 0,
+      "total_comparisons": 1105200
+    }
+  ],
+  "feature_tiers": [
+    "raw22",
+    "full28"
+  ],
+  "clip_floor": {
+    "physical_qubits": 1.0,
+    "runtime_seconds": 1e-09,
+    "note": "MdALE-clipped uses a target-scale-aware floor. A floor of 1 on runtime_seconds (O(1e-6) s) would clip truth and prediction alike and yield a spurious zero error; earlier runs using the default floor are superseded."
+  },
+  "analytic_label_note": "runtime_seconds = rounds_total * code_distance * cycle_time is an analytic function of the physical grid, not a measured hardware runtime. Near-zero error on this target is a consistency check of an analytic formula, not evidence of generalisation.",
+  "tier_note": "full28 includes six post-decomposition descriptors that encode much of the resource label; near-zero error in that tier is a sanity check, not generalisation evidence. raw22 is the synthesis-free, honest setting.",
+  "worst_u10": [
+    {
+      "feature_tier": "raw22",
+      "split": "grouped_by_circuit",
+      "target": "physical_qubits",
+      "model": "ridge",
+      "u10_rate": 0.006210766438550044
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "grouped_by_circuit",
+      "target": "physical_qubits",
+      "model": "rf",
+      "u10_rate": 0.002580881495912217
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "grouped_by_circuit",
+      "target": "physical_qubits",
+      "model": "hgb",
+      "u10_rate": 0.0013903458381204522
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "grouped_by_circuit",
+      "target": "runtime_seconds",
+      "model": "ridge",
+      "u10_rate": 0.2845796493331335
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "grouped_by_circuit",
+      "target": "runtime_seconds",
+      "model": "rf",
+      "u10_rate": 0.002863945918044524
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "grouped_by_circuit",
+      "target": "runtime_seconds",
+      "model": "hgb",
+      "u10_rate": 0.18966981367700683
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "heldout_config_extremes",
+      "target": "physical_qubits",
+      "model": "ridge",
+      "u10_rate": 0.0050460098479737005
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "heldout_config_extremes",
+      "target": "physical_qubits",
+      "model": "rf",
+      "u10_rate": 2.8711293587332576e-05
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "heldout_config_extremes",
+      "target": "physical_qubits",
+      "model": "hgb",
+      "u10_rate": 4.3066940380998864e-05
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "heldout_config_extremes",
+      "target": "runtime_seconds",
+      "model": "ridge",
+      "u10_rate": 0.28359580240887755
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "heldout_config_extremes",
+      "target": "runtime_seconds",
+      "model": "rf",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "raw22",
+      "split": "heldout_config_extremes",
+      "target": "runtime_seconds",
+      "model": "hgb",
+      "u10_rate": 0.15805567119826583
+    },
+    {
+      "feature_tier": "full28",
+      "split": "grouped_by_circuit",
+      "target": "physical_qubits",
+      "model": "ridge",
+      "u10_rate": 0.002580881495912217
+    },
+    {
+      "feature_tier": "full28",
+      "split": "grouped_by_circuit",
+      "target": "physical_qubits",
+      "model": "rf",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "full28",
+      "split": "grouped_by_circuit",
+      "target": "physical_qubits",
+      "model": "hgb",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "full28",
+      "split": "grouped_by_circuit",
+      "target": "runtime_seconds",
+      "model": "ridge",
+      "u10_rate": 0.2874768969478995
+    },
+    {
+      "feature_tier": "full28",
+      "split": "grouped_by_circuit",
+      "target": "runtime_seconds",
+      "model": "rf",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "full28",
+      "split": "grouped_by_circuit",
+      "target": "runtime_seconds",
+      "model": "hgb",
+      "u10_rate": 0.1398504753817207
+    },
+    {
+      "feature_tier": "full28",
+      "split": "heldout_config_extremes",
+      "target": "physical_qubits",
+      "model": "ridge",
+      "u10_rate": 0.002325614780573939
+    },
+    {
+      "feature_tier": "full28",
+      "split": "heldout_config_extremes",
+      "target": "physical_qubits",
+      "model": "rf",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "full28",
+      "split": "heldout_config_extremes",
+      "target": "physical_qubits",
+      "model": "hgb",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "full28",
+      "split": "heldout_config_extremes",
+      "target": "runtime_seconds",
+      "model": "ridge",
+      "u10_rate": 0.2828493087756069
+    },
+    {
+      "feature_tier": "full28",
+      "split": "heldout_config_extremes",
+      "target": "runtime_seconds",
+      "model": "rf",
+      "u10_rate": 0.0
+    },
+    {
+      "feature_tier": "full28",
+      "split": "heldout_config_extremes",
+      "target": "runtime_seconds",
+      "model": "hgb",
+      "u10_rate": 0.113868990367361
+    }
+  ]
+}

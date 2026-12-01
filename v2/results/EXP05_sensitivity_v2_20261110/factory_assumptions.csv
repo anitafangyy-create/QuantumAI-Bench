@@ -1,0 +1,3 @@
+factory_id,patch_count,resource_formula,assumption_source
+baseline_15_patch,15,2*d^2*(logical_qubits + n_factories*15),"V1 qec_resources.py, 15-to-1 distillation"
+alternative_8_patch,8,2*d^2*(logical_qubits + n_factories*8),"parametric lower-overhead factory variant; NOT a published factory, sensitivity axis only"

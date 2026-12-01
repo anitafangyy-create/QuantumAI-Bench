@@ -1,0 +1,276 @@
+{
+  "stage": "EXP-01",
+  "n_predictions": 2460240,
+  "n_fits": 35,
+  "metric_definitions": {
+    "mdape": "100*median(|pred-true|/true) over true>0",
+    "mdale": "median(|log10(pred)-log10(true)|) over true>0 & pred>0 (subset-dependent)",
+    "mdale_clipped": "same as mdale but predictions are floored at 1 so every positive-target row stays in the denominator",
+    "f10": "fraction with pred/true>10 or <0.1 over true>0",
+    "note": "V1 column 'mdape_pct' was 100*median(|log10(pred/true)|), a log-ratio, not a percentage error"
+  },
+  "cross_source": [
+    {
+      "model": "hgb",
+      "mdape_pct": 42.70261232780066,
+      "mdale": 0.24186517812704444,
+      "mdale_clipped": 0.24186517812704444,
+      "f10_rate": 0.19456501226646536
+    },
+    {
+      "model": "mlp_gpu",
+      "mdape_pct": 1485.9749877740562,
+      "mdale": 1.5875571216564,
+      "mdale_clipped": 1.5872986624297463,
+      "f10_rate": 0.7360508272001006
+    },
+    {
+      "model": "rf",
+      "mdape_pct": 74.20010895558305,
+      "mdale": 0.28312262917230596,
+      "mdale_clipped": 0.28312262917230596,
+      "f10_rate": 0.29093539661571366
+    },
+    {
+      "model": "ridge",
+      "mdape_pct": 66490.6091734445,
+      "mdale": 2.8234129878532803,
+      "mdale_clipped": 2.8234129878532803,
+      "f10_rate": 0.9633893187393848
+    },
+    {
+      "model": "xgb",
+      "mdape_pct": 123.51253607598458,
+      "mdale": 0.3493018862864978,
+      "mdale_clipped": 0.3493018862864978,
+      "f10_rate": 0.37319410370929523
+    }
+  ],
+  "two_stage": {
+    "direct_log1p_hgb": {
+      "zero_f1": 0.6939209985008855,
+      "zero_precision": 1.0,
+      "zero_recall": 0.5316379701053521,
+      "mdale": 0.04026104239894014,
+      "mdape_pct": 7.423706852049116
+    },
+    "two_stage": {
+      "zero_f1": 1.0,
+      "zero_precision": 1.0,
+      "zero_recall": 1.0,
+      "mdale": 0.04414462530299877,
+      "mdape_pct": 10.725416122426637
+    }
+  },
+  "bootstrap": [
+    {
+      "protocol": "crosssrc",
+      "model": "hgb",
+      "metric": "mdale",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.24186517812704444,
+      "ci_lower": 0.24186517812704444,
+      "ci_upper": 0.36016727833918544
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "hgb",
+      "metric": "mdale_clipped",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.24186517812704444,
+      "ci_lower": 0.24186517812704444,
+      "ci_upper": 0.36016727833918544
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "hgb",
+      "metric": "mdape_pct",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 42.70261232780066,
+      "ci_lower": 42.70261232780066,
+      "ci_upper": 74.79029626787977
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "hgb",
+      "metric": "f10_rate",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.19456501226646536,
+      "ci_lower": 0.18934390136503743,
+      "ci_upper": 0.20003931559413726
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "mlp_gpu",
+      "metric": "mdale",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 1.5875645772111362,
+      "ci_lower": 1.5869138729872345,
+      "ci_upper": 1.5881207086125473
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "mlp_gpu",
+      "metric": "mdale_clipped",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 1.5872986624297463,
+      "ci_lower": 1.5864764804889555,
+      "ci_upper": 1.5878194536378307
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "mlp_gpu",
+      "metric": "mdape_pct",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 1476.542153935056,
+      "ci_lower": 1045.8390369723427,
+      "ci_upper": 2007.5684068518292
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "mlp_gpu",
+      "metric": "f10_rate",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.7360158800053119,
+      "ci_lower": 0.7280613742634878,
+      "ci_upper": 0.7440193118198403
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "rf",
+      "metric": "mdale",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.28312262917230596,
+      "ci_lower": 0.12402441194143793,
+      "ci_upper": 0.3428891220927434
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "rf",
+      "metric": "mdale_clipped",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.28312262917230596,
+      "ci_lower": 0.12402441194143793,
+      "ci_upper": 0.3428891220927434
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "rf",
+      "metric": "mdape_pct",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 74.20010895558305,
+      "ci_lower": 33.05292056844493,
+      "ci_upper": 96.39380161507682
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "rf",
+      "metric": "f10_rate",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.29080958671447443,
+      "ci_lower": 0.2824416556583003,
+      "ci_upper": 0.2989888029187897
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "ridge",
+      "metric": "mdale",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 2.8234129878532803,
+      "ci_lower": 2.8234129878532803,
+      "ci_upper": 2.8234129878532803
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "ridge",
+      "metric": "mdale_clipped",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 2.8234129878532803,
+      "ci_lower": 2.8234129878532803,
+      "ci_upper": 2.8234129878532803
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "ridge",
+      "metric": "mdape_pct",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 66490.6091734445,
+      "ci_lower": 66490.6091734445,
+      "ci_upper": 66490.6091734445
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "ridge",
+      "metric": "f10_rate",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.9633264137887652,
+      "ci_lower": 0.9591102094734856,
+      "ci_upper": 0.9674781405296596
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "xgb",
+      "metric": "mdale",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.35032321291086926,
+      "ci_lower": 0.1797415292246889,
+      "ci_upper": 0.48975183003560613
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "xgb",
+      "metric": "mdale_clipped",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.35032321291086926,
+      "ci_lower": 0.1797415292246889,
+      "ci_upper": 0.48975183003560613
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "xgb",
+      "metric": "mdape_pct",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 124.03882949875178,
+      "ci_lower": 41.110769082854404,
+      "ci_upper": 208.8530103668281
+    },
+    {
+      "protocol": "crosssrc",
+      "model": "xgb",
+      "metric": "f10_rate",
+      "n_boot": 2000,
+      "cluster": "circuit_id",
+      "estimate": 0.3730787779664926,
+      "ci_lower": 0.3638002977500996,
+      "ci_upper": 0.38193894026126524
+    }
+  ],
+  "thresholds": {
+    "grouped_42": 0.05,
+    "grouped_123": 0.05,
+    "grouped_2026": 0.05,
+    "grouped_2027": 0.05,
+    "grouped_2028": 0.05,
+    "scale_-1": 0.05,
+    "crosssrc_-1": 0.05
+  }
+}

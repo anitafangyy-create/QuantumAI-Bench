@@ -1,0 +1,4 @@
+stage: EXP-10
+seed: 42
+n_boot: 2000
+ci_scope: crosssrc logical_t_count only

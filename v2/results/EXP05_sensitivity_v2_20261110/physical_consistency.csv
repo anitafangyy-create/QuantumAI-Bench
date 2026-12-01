@@ -1,0 +1,5 @@
+check,n_groups,violations,total_comparisons
+tighter_budget_never_lowers_code_distance,45012,0,180048
+higher_p_never_lowers_physical_qubits,45012,0,180048
+larger_factory_never_lowers_physical_qubits,22506,0,22506
+runtime_equals_rounds_times_d_times_cycle,1105200,0,1105200

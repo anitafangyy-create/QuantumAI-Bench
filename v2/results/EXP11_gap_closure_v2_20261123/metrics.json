@@ -1,0 +1,57 @@
+{
+  "alpha": 0.1,
+  "calibration_fraction": 0.5,
+  "seed": 42,
+  "epsilon_variants": 3,
+  "epsilon_label_contrasts": 2,
+  "grid_conformal_groups": 16,
+  "crosssrc_conformal_groups": 10,
+  "epsilon_label_summary": [
+    {
+      "synthesis_epsilon": 1e-09,
+      "n_rows": 368320,
+      "n_circuits": 7502,
+      "median_runtime_seconds": 0.026282,
+      "median_physical_qubits": 9234.0,
+      "median_code_distance": 13.0,
+      "epsilon_bin": "eps=1e-09"
+    },
+    {
+      "synthesis_epsilon": 1e-06,
+      "n_rows": 368422,
+      "n_circuits": 7502,
+      "median_runtime_seconds": 0.018071999999999998,
+      "median_physical_qubits": 8788.0,
+      "median_code_distance": 13.0,
+      "epsilon_bin": "eps=1e-06"
+    },
+    {
+      "synthesis_epsilon": 0.001,
+      "n_rows": 368458,
+      "n_circuits": 7502,
+      "median_runtime_seconds": 0.009214,
+      "median_physical_qubits": 6750.0,
+      "median_code_distance": 11.0,
+      "epsilon_bin": "eps=0.001"
+    }
+  ],
+  "epsilon_label_ratios": [
+    {
+      "contrast": "runtime eps=0.001 / eps=1e-09",
+      "n_groups": 368320,
+      "median_ratio": 0.3944723618090452,
+      "q25_ratio": 0.047490705262319556,
+      "q75_ratio": 1.0,
+      "fraction_ratio_lt_0.9": 0.5844645960034752
+    },
+    {
+      "contrast": "physical_qubits eps=0.001 / eps=1e-09",
+      "n_groups": 368320,
+      "median_ratio": 1.0,
+      "q25_ratio": 0.600302343159486,
+      "q75_ratio": 1.0,
+      "fraction_ratio_lt_0.9": 0.4200667897480452
+    }
+  ],
+  "caveat": "Part A reports label-side epsilon sensitivity; frozen EXP-05 HGB predictions do not carry the epsilon tag, so per-epsilon prediction error is available only for the Part B ridge/rf refits. Part B refits ridge/rf on frozen EXP-05 labels with the EXP-05 split convention and is not a fresh model holdout; Part C uses frozen EXP-01 cross-source predictions, where the model trained on MQT Bench and never saw the QCircuitBench evaluation circuits, so the 50/50 circuit split is a genuine fresh holdout. Intervals are in log1p space; runtime_seconds stays HGB-only on the grid because its label is an analytic formula."
+}

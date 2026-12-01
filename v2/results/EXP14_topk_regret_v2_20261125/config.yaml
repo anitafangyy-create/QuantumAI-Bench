@@ -1,0 +1,11 @@
+config:
+  ks:
+  - 1
+  - 3
+  - 5
+  - 10
+  n_boot: 100
+  seed: 0
+  source: v2/results/EXP05_sensitivity_v2_20261110/sensitivity_predictions.csv
+  supplement: v2/results/EXP05_sensitivity_gpu_v2_20261125/supplement_predictions.parquet
+stage: EXP-14

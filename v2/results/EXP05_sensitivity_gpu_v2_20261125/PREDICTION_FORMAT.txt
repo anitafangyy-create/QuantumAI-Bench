@@ -1,0 +1,14 @@
+Prediction payload format
+-------------------------
+supplement_predictions.parquet is the compressed re-encoding of the
+GPU-host supplement_predictions.csv (5,188,640 rows; models ridge/rf/hgb/xgb/mlp_gpu).
+The 638 MB CSV was retained on the GPU host and is not copied into this local
+archive; the parquet file is the transfer copy and reproduces the same rows.
+
+SHA-256:
+  supplement_predictions.csv      a1e46bfe5c39069e807aac0a6ed79708f3bf60b785ecc0d408bc80dc56e7fbb9
+  supplement_predictions.parquet  c7fd3be0a46ceafe8b24baef4f824dca7e2c2b192240c7d28f406b50800dd69f
+
+The CSV and parquet carry identical prediction rows; the per-backend point
+metrics in supplement_metrics.csv reproduce the frozen EXP-05 ridge/RF/HGB
+values exactly (metric-level max absolute difference 0.0).

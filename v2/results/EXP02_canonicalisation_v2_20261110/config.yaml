@@ -1,0 +1,35 @@
+config:
+  stage: EXP-02
+  basis:
+  - rz
+  - sx
+  - x
+  - cx
+  optimization_level: 0
+  semantic_validation_max_qubits: 10
+  semantic_validation_method: statevector equivalence up to global phase
+  per_circuit_timeout_seconds: 30
+  workers: 24
+  max_circuits: 0
+  reuse_cache: true
+  models:
+  - ridge
+  - rf
+  - hgb
+  - xgb
+  variants:
+    C0: original raw descriptors (V1 raw tier)
+    C1: canonical raw descriptors
+    C2: original raw + post-decomposition descriptors (V1 full tier / headline)
+    C3: canonical raw + post-decomposition descriptors
+  post_decomposition_note: The six post-decomposition descriptors describe the Clifford+T
+    decomposed circuit and are basis-invariant by construction; their V1 values are
+    reused for C2/C3 rather than recomputed. This assumption is stated in the paper.
+  semantic_note: Circuits larger than 10 qubits cannot be statevector-validated; they
+    are reported as skipped, never silently dropped or claimed as validated.
+stage: EXP-02
+basis:
+- rz
+- sx
+- x
+- cx

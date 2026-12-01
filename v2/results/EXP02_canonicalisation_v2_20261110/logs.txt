@@ -1,0 +1,31 @@
+07:29:17 EXP-02 start: gate-basis canonicalisation (compiler-level, not string rename)
+07:29:19 canonicalisation tasks=7502 missing_qasm=0
+07:29:35   canonicalised 500/7502 (16s)
+07:30:05   canonicalised 1000/7502 (46s)
+07:30:33   canonicalised 1500/7502 (74s)
+07:30:59   canonicalised 2000/7502 (101s)
+07:31:28   canonicalised 2500/7502 (129s)
+07:31:56   canonicalised 3000/7502 (157s)
+07:32:25   canonicalised 3500/7502 (186s)
+07:32:55   canonicalised 4000/7502 (216s)
+07:33:25   canonicalised 4500/7502 (246s)
+07:33:56   canonicalised 5000/7502 (277s)
+07:34:25   canonicalised 5500/7502 (306s)
+07:34:54   canonicalised 6000/7502 (335s)
+07:35:24   canonicalised 6500/7502 (366s)
+07:35:51   canonicalised 7000/7502 (392s)
+07:36:28   canonicalised 7500/7502 (429s)
+07:36:28 canonicalisation finished in 430s
+07:36:29 log=7502 semantic=7502 canonical_features=7495
+07:36:29 common circuit set for C0-C3: 7495 circuits / 202365 rows
+07:36:35   C0: 168345 test rows, 25 features, top KS=0.856
+07:36:41   C1: 168345 test rows, 25 features, top KS=0.618
+07:36:48   C2: 168345 test rows, 31 features, top KS=0.856
+07:36:55   C3: 168345 test rows, 31 features, top KS=0.618
+10:18:46 EXP-02 start: gate-basis canonicalisation (compiler-level, not string rename)
+10:18:46 reused cached canonicalisation: 7495 circuits
+10:18:47 common circuit set for C0-C3: 7495 circuits / 202365 rows
+10:18:53   C0: 168345 test rows, 25 features, top KS=0.856
+10:18:59   C1: 168345 test rows, 25 features, top KS=0.618
+10:19:06   C2: 168345 test rows, 31 features, top KS=0.856
+10:19:14   C3: 168345 test rows, 31 features, top KS=0.618

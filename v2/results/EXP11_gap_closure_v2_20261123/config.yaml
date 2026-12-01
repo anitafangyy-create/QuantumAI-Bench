@@ -1,0 +1,14 @@
+config:
+  alpha: 0.1
+  calibration_fraction: 0.5
+  seed: 42
+  grid_models:
+  - ridge
+  - rf
+  cross_models:
+  - ridge
+  - rf
+  - hgb
+  - xgb
+  - mlp_gpu
+stage: EXP-11

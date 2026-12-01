@@ -1,0 +1,8 @@
+07:12:20 EXP-00 start: V1 frozen, no V1 file is written
+07:12:32   wrote artifact_inventory.csv: 127 rows
+07:12:33   wrote duplicate_hashes.csv: 19 rows
+07:12:33   wrote split_overlap.csv: 1 rows
+07:12:33   wrote logical_label_anomalies.csv: 0 rows
+07:12:33   wrote physical_grid_anomalies.csv: 5 rows
+07:12:33   wrote circuit_level_statistics.csv: 7502 rows
+07:12:33 acceptance: PASS

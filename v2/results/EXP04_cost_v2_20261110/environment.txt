@@ -1,0 +1,17 @@
+utc: 2026-11-10T09:54:55.340168+00:00
+host: autodl-container-cb684ca9b5-5de1214c
+platform: Linux-5.15.0-78-generic-x86_64-with-glibc2.35
+python: 3.12.16
+cpu_count: 128
+numpy: 2.5.4
+pandas: 3.1.0
+scipy: 1.18.1
+scikit-learn: 1.9.1
+qiskit: 2.6.1
+xgboost: 3.4.1
+torch: 2.6.0
+matplotlib: 3.11.2
+pyarrow: 26.0.1
+cuda_available: True
+gpu: NVIDIA GeForce RTX 4080 SUPER
+nvidia_smi: NVIDIA GeForce RTX 4080 SUPER, 595.71.05

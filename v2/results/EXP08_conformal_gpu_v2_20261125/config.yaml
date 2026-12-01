@@ -1,0 +1,8 @@
+config:
+  alpha: 0.1
+  calibration_fraction: 0.5
+  seed: 42
+  calibration_unit: circuit_id
+  source: v2/results/EXP05_sensitivity_v2_20261110/sensitivity_predictions.csv
+  supplement: v2/results/EXP05_sensitivity_gpu_v2_20261125/supplement_predictions.parquet
+stage: EXP-08 supplement

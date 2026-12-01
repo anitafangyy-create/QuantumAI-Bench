@@ -1,0 +1,22 @@
+15:00:28 EXP-06 start: calibration/test separated by algorithm family
+15:00:29 source rows=34182 circuits=1266; target rows=168372 circuits=6236; coarse families=84
+15:00:29 seed=0: test families=49 (1878 circuits), pool families=35 (4358 circuits)
+15:02:20   raw22 seed=0 done
+15:02:20 seed=1: test families=15 (3872 circuits), pool families=69 (2364 circuits)
+15:04:08   raw22 seed=1 done
+15:04:08 seed=2: test families=29 (4377 circuits), pool families=55 (1859 circuits)
+15:05:59   raw22 seed=2 done
+15:05:59 seed=3: test families=43 (4703 circuits), pool families=41 (1533 circuits)
+15:07:49   raw22 seed=3 done
+15:07:49 seed=4: test families=48 (1914 circuits), pool families=36 (4322 circuits)
+15:09:36   raw22 seed=4 done
+15:09:36 seed=5: test families=39 (4275 circuits), pool families=45 (1961 circuits)
+15:11:24   raw22 seed=5 done
+15:11:24 seed=6: test families=8 (3538 circuits), pool families=76 (2698 circuits)
+15:13:14   raw22 seed=6 done
+15:13:14 seed=7: test families=25 (4062 circuits), pool families=59 (2174 circuits)
+15:15:02   raw22 seed=7 done
+15:15:02 seed=8: test families=41 (4641 circuits), pool families=43 (1595 circuits)
+15:16:55   raw22 seed=8 done
+15:16:56 seed=9: test families=22 (4205 circuits), pool families=62 (2031 circuits)
+15:18:43   raw22 seed=9 done

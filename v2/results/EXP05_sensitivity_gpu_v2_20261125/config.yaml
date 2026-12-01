@@ -1,0 +1,11 @@
+config:
+  max_train_rows: 400000
+  seed: 42
+  models:
+  - ridge
+  - rf
+  - hgb
+  - xgb
+  - mlp_gpu
+  source_labels: v2/results/EXP05_sensitivity_v2_20261110/sensitivity_labels.parquet
+stage: EXP-05 GPU supplement

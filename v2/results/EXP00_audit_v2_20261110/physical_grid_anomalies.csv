@@ -1,0 +1,6 @@
+check,count,expected
+"rows_per_(circuit,epsilon)_mismatch",0,0
+negative_values,0,0
+nonfinite_values,0,0
+infeasible_rows,0,reported
+duplicate_sample_id,0,0

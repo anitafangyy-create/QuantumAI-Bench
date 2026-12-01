@@ -1,0 +1,2 @@
+06:35:42 loaded GPU supplement backends ['hgb', 'mlp_gpu', 'rf', 'ridge', 'xgb'] from supplement_predictions.parquet
+06:35:42 loaded 5188640 finite predictions from EXP-05 (models: ['hgb', 'mlp_gpu', 'rf', 'ridge', 'xgb'])

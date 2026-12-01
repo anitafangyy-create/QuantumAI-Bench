@@ -1,0 +1,40 @@
+04:09:32 EXP-07 start: leakage audit, ablation, permutation importance
+04:09:34 crosssrc: source rows=34182 test rows=168372
+04:09:40 baseline hgb: MdAPE=76.66 MdALEclip=0.5486
+04:09:42 baseline rf: MdAPE=100.00 MdALEclip=0.4175
+04:09:46   drop gate_counts [hgb]: MdALEclip=1.2604 Δ=+0.7118
+04:09:48   drop gate_counts [rf]: MdALEclip=0.6326 Δ=+0.2151
+04:09:51   drop rotation_counts [hgb]: MdALEclip=0.6356 Δ=+0.0870
+04:09:53   drop rotation_counts [rf]: MdALEclip=0.3548 Δ=-0.0627
+04:10:00   drop structure_graph [hgb]: MdALEclip=0.9974 Δ=+0.4488
+04:10:02   drop structure_graph [rf]: MdALEclip=0.4801 Δ=+0.0626
+04:10:05   drop post_decomposition [hgb]: MdALEclip=0.5486 Δ=+0.0000
+04:10:08   drop post_decomposition [rf]: MdALEclip=0.4175 Δ=+0.0000
+04:10:12   drop config [hgb]: MdALEclip=0.7782 Δ=+0.2295
+04:10:14   drop config [rf]: MdALEclip=0.3871 Δ=-0.0303
+04:10:16 permutation baseline MdALEclip=0.5486
+04:10:20   perm [structural] num_qubits: Δ=+0.0535
+04:10:24   perm [structural] gate_count: Δ=+0.0535
+04:10:28   perm [structural] circuit_depth: Δ=+0.0535
+04:10:31   perm [structural] one_qubit_gates: Δ=-0.0088
+04:10:34   perm [structural] two_qubit_gates: Δ=-0.0665
+04:10:37   perm [structural] multi_qubit_gates: Δ=+0.0000
+04:10:40   perm [structural] cx_count: Δ=+0.0073
+04:10:43   perm [structural] t_count_orig: Δ=+0.0000
+04:10:47   perm [structural] tdg_count_orig: Δ=+0.0000
+04:10:50   perm [structural] ccx_count_orig: Δ=+0.0000
+04:10:53   perm [structural] rz_count_orig: Δ=+0.0000
+04:10:56   perm [structural] distinct_gate_types: Δ=-0.0715
+04:11:00   perm [structural] gate_type_entropy: Δ=-0.0013
+04:11:03   perm [structural] gate_density: Δ=+0.0000
+04:11:06   perm [structural] gates_per_layer: Δ=-0.0000
+04:11:09   perm [structural] depth_per_qubit: Δ=+0.3426
+04:11:12   perm [structural] interaction_edges: Δ=+0.0000
+04:11:15   perm [structural] degree_mean: Δ=+0.0000
+04:11:19   perm [structural] degree_max: Δ=+0.0000
+04:11:22   perm [structural] graph_density: Δ=+0.0000
+04:11:25   perm [structural] connected_components: Δ=+0.0000
+04:11:28   perm [structural] largest_component: Δ=-0.0152
+04:11:31   perm [configuration] log_epsilon: Δ=+0.0535
+04:11:34   perm [configuration] log_p: Δ=+0.0000
+04:11:36   perm [configuration] log_budget: Δ=+0.0000

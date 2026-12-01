@@ -1,0 +1,14 @@
+utc: 2026-11-25T12:07:57.595240+00:00
+host: MacBook-Pro-180.local
+platform: macOS-15.7.7-x86_64-i386-64bit
+python: 3.12.1
+cpu_count: 8
+numpy: 2.5.4
+pandas: 3.1.0
+scipy: 1.18.1
+scikit-learn: 1.9.1
+qiskit: 2.6.1
+xgboost: 3.4.1
+torch: missing
+matplotlib: 3.11.2
+pyarrow: 26.0.1

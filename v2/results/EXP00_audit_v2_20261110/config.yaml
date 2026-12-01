@@ -1,0 +1,20 @@
+config:
+  stage: EXP-00
+  description: Frozen V1.0 inputs; V2 never writes into V1 paths.
+  expected_v1:
+    circuits: 7502
+    logical_rows: 22506
+    physical_rows: 202554
+    algorithms: 192
+    physical_configs: 27
+    precision_levels: 3
+  tables:
+    circuits: processed_data/circuit_features.parquet
+    logical_labels: processed_data/logical_resources.parquet
+    physical_labels: processed_data/fault_tolerant_resources.parquet
+    manifest: raw_data/circuits_manifest.parquet
+  statistical_unit:
+    logical_layer: circuit x precision
+    physical_layer: circuit x QEC configuration
+  grouping_column: circuit_id
+stage: EXP-00

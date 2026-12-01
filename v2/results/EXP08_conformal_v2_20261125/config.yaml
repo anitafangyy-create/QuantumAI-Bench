@@ -1,0 +1,6 @@
+config:
+  alpha: 0.1
+  calibration_fraction: 0.5
+  seed: 42
+  calibration_unit: circuit_id
+stage: EXP-08

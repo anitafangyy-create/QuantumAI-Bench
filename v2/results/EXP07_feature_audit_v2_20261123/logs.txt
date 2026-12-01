@@ -1,0 +1,37 @@
+08:17:34 EXP-07 start: leakage audit, ablation, permutation importance
+08:18:11 crosssrc: source rows=34182 test rows=168372
+08:19:15 baseline hgb: MdAPE=76.66 MdALEclip=0.5486
+08:19:29 baseline rf: MdAPE=100.00 MdALEclip=0.4175
+08:19:49   drop gate_counts [hgb]: MdALEclip=1.2604 Δ=+0.7118
+08:20:07   drop gate_counts [rf]: MdALEclip=0.6326 Δ=+0.2151
+08:20:23   drop rotation_counts [hgb]: MdALEclip=0.6356 Δ=+0.0870
+08:20:42   drop rotation_counts [rf]: MdALEclip=0.3548 Δ=-0.0627
+08:21:36   drop structure_graph [hgb]: MdALEclip=0.9974 Δ=+0.4488
+08:21:44   drop structure_graph [rf]: MdALEclip=0.4801 Δ=+0.0626
+08:22:02   drop post_decomposition [hgb]: MdALEclip=0.5486 Δ=+0.0000
+08:22:22   drop post_decomposition [rf]: MdALEclip=0.4175 Δ=-0.0000
+08:22:51   drop config [hgb]: MdALEclip=0.7782 Δ=+0.2295
+08:23:09   drop config [rf]: MdALEclip=0.3871 Δ=-0.0303
+08:23:26 permutation baseline MdALEclip=0.5486
+08:23:50   perm num_qubits: Δ=+0.0535
+08:24:01   perm gate_count: Δ=+0.0535
+08:24:14   perm circuit_depth: Δ=+0.0535
+08:24:34   perm one_qubit_gates: Δ=-0.0088
+08:24:47   perm two_qubit_gates: Δ=-0.0665
+08:24:52   perm multi_qubit_gates: Δ=+0.0000
+08:24:56   perm cx_count: Δ=+0.0073
+08:25:08   perm t_count_orig: Δ=+0.0000
+08:25:15   perm tdg_count_orig: Δ=+0.0000
+08:25:19   perm ccx_count_orig: Δ=+0.0000
+08:25:23   perm rz_count_orig: Δ=+0.0000
+08:25:27   perm distinct_gate_types: Δ=-0.0715
+08:25:32   perm gate_type_entropy: Δ=-0.0013
+08:25:36   perm gate_density: Δ=+0.0000
+08:25:40   perm gates_per_layer: Δ=-0.0000
+08:25:44   perm depth_per_qubit: Δ=+0.3426
+08:25:47   perm interaction_edges: Δ=+0.0000
+08:25:51   perm degree_mean: Δ=+0.0000
+08:25:54   perm degree_max: Δ=+0.0000
+08:25:58   perm graph_density: Δ=+0.0000
+08:26:02   perm connected_components: Δ=+0.0000
+08:26:05   perm largest_component: Δ=-0.0152

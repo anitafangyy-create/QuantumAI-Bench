@@ -1,0 +1,30 @@
+{
+  "processed_data/circuit_features.parquet": {
+    "sha256": "c7b984643e34f3d139287c8e2ccb3e945cd46fe03eba5f73c9ff92af719cd859",
+    "bytes": 391314
+  },
+  "processed_data/logical_resources.parquet": {
+    "sha256": "acaac6425bbd0b64224116685d70206825074b64ebe179c447be030f98f3dbce",
+    "bytes": 303260
+  },
+  "processed_data/fault_tolerant_resources.parquet": {
+    "sha256": "8521d87287032fc7d1201c6ac5e53ea4be9bdf4bdfd6ecdb216f7e2d4f3308de",
+    "bytes": 2187436
+  },
+  "raw_data/circuits_manifest.parquet": {
+    "sha256": "9e4c3812332db86d8268791b615dd4205e4fb87560d74d2363e4eadec3f54549",
+    "bytes": 788236
+  },
+  "processed_data/third_source_qasmbench/circuit_features.parquet": {
+    "sha256": "2d657ba8335def71edd537fd18fe1b247b3a58a5a5031880f564916157d86a7e",
+    "bytes": 41058
+  },
+  "processed_data/third_source_qasmbench/logical_resources.parquet": {
+    "sha256": "f061ba2c98f8cb67869d9a01ca887e832ad524fb82ec41632c41435d706ed48b",
+    "bytes": 14792
+  },
+  "processed_data/third_source_qasmbench/fault_tolerant_resources.parquet": {
+    "sha256": "2516fd92953ae6e6a3bbf12257d9436ad8c637030c0b0febd1a0dc4cc9ca0a40",
+    "bytes": 53186
+  }
+}

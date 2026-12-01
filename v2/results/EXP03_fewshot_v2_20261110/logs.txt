@@ -1,0 +1,81 @@
+09:13:48 EXP-03 start: target test set frozen before calibration sampling
+09:13:48 frozen target test circuits=1248, calibration pool=4988, test rows=33696, source rows=34182
+09:13:52   seed=11 r=0.00 done
+09:14:10   seed=11 r=0.01 done
+09:14:27   seed=11 r=0.05 done
+09:14:45   seed=11 r=0.10 done
+09:15:06   seed=11 r=0.20 done
+09:15:10   seed=22 r=0.00 done
+09:15:28   seed=22 r=0.01 done
+09:15:46   seed=22 r=0.05 done
+09:16:06   seed=22 r=0.10 done
+09:16:28   seed=22 r=0.20 done
+09:16:32   seed=33 r=0.00 done
+09:16:51   seed=33 r=0.01 done
+09:17:10   seed=33 r=0.05 done
+09:17:30   seed=33 r=0.10 done
+09:17:52   seed=33 r=0.20 done
+09:17:56   seed=44 r=0.00 done
+09:18:13   seed=44 r=0.01 done
+09:18:32   seed=44 r=0.05 done
+09:18:50   seed=44 r=0.10 done
+09:19:12   seed=44 r=0.20 done
+09:19:16   seed=55 r=0.00 done
+09:19:34   seed=55 r=0.01 done
+09:19:52   seed=55 r=0.05 done
+09:20:11   seed=55 r=0.10 done
+09:20:32   seed=55 r=0.20 done
+10:19:19 EXP-03 start: target test set frozen before calibration sampling
+10:19:20 frozen target test circuits=1248, calibration pool=4988, test rows=33696, source rows=34182
+10:19:20 feature tier raw22: 25 columns
+10:19:23   raw22 seed=11 r=0.00 done
+10:19:36   raw22 seed=11 r=0.01 done
+10:19:50   raw22 seed=11 r=0.05 done
+10:20:05   raw22 seed=11 r=0.10 done
+10:20:23   raw22 seed=11 r=0.20 done
+10:20:26   raw22 seed=22 r=0.00 done
+10:20:41   raw22 seed=22 r=0.01 done
+10:20:54   raw22 seed=22 r=0.05 done
+10:21:09   raw22 seed=22 r=0.10 done
+10:21:27   raw22 seed=22 r=0.20 done
+10:21:30   raw22 seed=33 r=0.00 done
+10:21:42   raw22 seed=33 r=0.01 done
+10:21:56   raw22 seed=33 r=0.05 done
+10:22:10   raw22 seed=33 r=0.10 done
+10:22:29   raw22 seed=33 r=0.20 done
+10:22:32   raw22 seed=44 r=0.00 done
+10:22:45   raw22 seed=44 r=0.01 done
+10:22:59   raw22 seed=44 r=0.05 done
+10:23:13   raw22 seed=44 r=0.10 done
+10:23:32   raw22 seed=44 r=0.20 done
+10:23:35   raw22 seed=55 r=0.00 done
+10:23:47   raw22 seed=55 r=0.01 done
+10:24:02   raw22 seed=55 r=0.05 done
+10:24:17   raw22 seed=55 r=0.10 done
+10:24:35   raw22 seed=55 r=0.20 done
+10:24:35 feature tier full28: 31 columns
+10:24:39   full28 seed=11 r=0.00 done
+10:24:56   full28 seed=11 r=0.01 done
+10:25:17   full28 seed=11 r=0.05 done
+10:25:38   full28 seed=11 r=0.10 done
+10:26:01   full28 seed=11 r=0.20 done
+10:26:05   full28 seed=22 r=0.00 done
+10:26:25   full28 seed=22 r=0.01 done
+10:26:45   full28 seed=22 r=0.05 done
+10:27:06   full28 seed=22 r=0.10 done
+10:27:30   full28 seed=22 r=0.20 done
+10:27:34   full28 seed=33 r=0.00 done
+10:27:53   full28 seed=33 r=0.01 done
+10:28:13   full28 seed=33 r=0.05 done
+10:28:32   full28 seed=33 r=0.10 done
+10:28:55   full28 seed=33 r=0.20 done
+10:28:59   full28 seed=44 r=0.00 done
+10:29:19   full28 seed=44 r=0.01 done
+10:29:39   full28 seed=44 r=0.05 done
+10:29:59   full28 seed=44 r=0.10 done
+10:30:24   full28 seed=44 r=0.20 done
+10:30:27   full28 seed=55 r=0.00 done
+10:30:47   full28 seed=55 r=0.01 done
+10:31:07   full28 seed=55 r=0.05 done
+10:31:28   full28 seed=55 r=0.10 done
+10:31:53   full28 seed=55 r=0.20 done

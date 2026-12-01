@@ -1,0 +1,16 @@
+05:27:07 crosssrc: source rows=34182 test rows=168372
+05:27:08   M0_qubits/ridge: MdAPE=99.68 MdALEclip=2.4296 F10=0.830
+05:27:14   M0_qubits/rf: MdAPE=99.61 MdALEclip=2.2840 F10=0.816
+05:27:19   M0_qubits/hgb: MdAPE=99.61 MdALEclip=2.3144 F10=0.816
+05:27:24   M1_scale/ridge: MdAPE=9505.37 MdALEclip=1.9825 F10=0.803
+05:27:31   M1_scale/rf: MdAPE=100.00 MdALEclip=0.4216 F10=0.469
+05:27:43   M1_scale/hgb: MdAPE=76.36 MdALEclip=0.4864 F10=0.421
+05:27:51   M2_graph/ridge: MdAPE=99.52 MdALEclip=1.5887 F10=0.669
+05:27:58   M2_graph/rf: MdAPE=100.00 MdALEclip=0.4777 F10=0.509
+05:28:07   M2_graph/hgb: MdAPE=96.63 MdALEclip=0.5554 F10=0.501
+05:28:12   M3_gatetype/ridge: MdAPE=100.00 MdALEclip=2.0536 F10=0.884
+05:28:18   M3_gatetype/rf: MdAPE=100.00 MdALEclip=0.4771 F10=0.533
+05:28:27   M3_gatetype/hgb: MdAPE=91.44 MdALEclip=0.8482 F10=0.370
+05:28:32   M4_full_raw22/ridge: MdAPE=66490.61 MdALEclip=2.8234 F10=0.975
+05:28:41   M4_full_raw22/rf: MdAPE=100.00 MdALEclip=0.4055 F10=0.541
+05:28:53   M4_full_raw22/hgb: MdAPE=76.66 MdALEclip=0.5486 F10=0.168

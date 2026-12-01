@@ -1,0 +1,42 @@
+06:52:43 EXP-06 start: calibration/test separated by algorithm family
+06:52:43 source rows=34182 circuits=1266; target rows=168372 circuits=6236; coarse families=84
+06:52:44 seed=0: test families=49 (1878 circuits), pool families=35 (4358 circuits)
+06:54:36   raw22 seed=0 done
+06:54:36 seed=1: test families=15 (3872 circuits), pool families=69 (2364 circuits)
+06:56:28   raw22 seed=1 done
+06:56:28 seed=2: test families=29 (4377 circuits), pool families=55 (1859 circuits)
+06:58:27   raw22 seed=2 done
+06:58:27 seed=3: test families=43 (4703 circuits), pool families=41 (1533 circuits)
+07:00:24   raw22 seed=3 done
+07:00:24 seed=4: test families=48 (1914 circuits), pool families=36 (4322 circuits)
+07:02:21   raw22 seed=4 done
+07:02:21 seed=5: test families=39 (4275 circuits), pool families=45 (1961 circuits)
+07:04:35   raw22 seed=5 done
+07:04:36 seed=6: test families=8 (3538 circuits), pool families=76 (2698 circuits)
+07:06:43   raw22 seed=6 done
+07:06:43 seed=7: test families=25 (4062 circuits), pool families=59 (2174 circuits)
+07:08:49   raw22 seed=7 done
+07:08:49 seed=8: test families=41 (4641 circuits), pool families=43 (1595 circuits)
+07:11:04   raw22 seed=8 done
+07:11:05 seed=9: test families=22 (4205 circuits), pool families=62 (2031 circuits)
+07:13:21   raw22 seed=9 done
+07:13:21 seed=10: test families=43 (1928 circuits), pool families=41 (4308 circuits)
+07:15:33   raw22 seed=10 done
+07:15:34 seed=11: test families=6 (3474 circuits), pool families=78 (2762 circuits)
+07:17:50   raw22 seed=11 done
+07:17:50 seed=12: test families=10 (3531 circuits), pool families=74 (2705 circuits)
+07:20:05   raw22 seed=12 done
+07:20:05 seed=13: test families=28 (4118 circuits), pool families=56 (2118 circuits)
+07:22:22   raw22 seed=13 done
+07:22:22 seed=14: test families=5 (3396 circuits), pool families=79 (2840 circuits)
+07:24:43   raw22 seed=14 done
+07:24:44 seed=15: test families=44 (4927 circuits), pool families=40 (1309 circuits)
+07:27:00   raw22 seed=15 done
+07:27:00 seed=16: test families=24 (4325 circuits), pool families=60 (1911 circuits)
+07:29:14   raw22 seed=16 done
+07:29:14 seed=17: test families=43 (1875 circuits), pool families=41 (4361 circuits)
+07:31:26   raw22 seed=17 done
+07:31:27 seed=18: test families=19 (3915 circuits), pool families=65 (2321 circuits)
+07:33:36   raw22 seed=18 done
+07:33:36 seed=19: test families=17 (4021 circuits), pool families=67 (2215 circuits)
+07:35:50   raw22 seed=19 done

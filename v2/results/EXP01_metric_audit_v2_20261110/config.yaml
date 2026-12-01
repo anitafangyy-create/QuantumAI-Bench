@@ -1,0 +1,68 @@
+config:
+  stage: all
+  primary_metric: mdale
+  secondary_metrics:
+  - mdape_pct
+  - f10_rate
+  - u10_rate
+  definitions:
+    mdape_pct: 100 * median(|y_pred - y_true| / y_true), over y_true > 0
+    mdale: median(|log10(y_pred) - log10(y_true)|), over y_true > 0 and y_pred > 0
+    f10_rate: fraction with y_pred/y_true > 10 or < 0.1, over y_true > 0
+    u10_rate: fraction with y_pred < y_true/10
+    mdale_eps: epsilon-shifted sensitivity variant only, eps = 1e-9
+  zero_policy: Zero predictions are never silently dropped; they are reported via
+    zero_prediction_rate, positive_target_coverage and zero-class confusion, and count
+    as factor-of-10 failures in f10_rate.
+  grouped_seeds: 5
+  scale_threshold: 16
+  feature_tier: full
+  n_boot: 2000
+  bootstrap_cluster: circuit_id
+  bootstrap_rule: circuits drawn k times contribute k separate clusters; never de-duplicated
+  models:
+  - ridge
+  - rf
+  - hgb
+  - xgb
+  - mlp_gpu
+  backend_note: hgb = sklearn HistGradientBoosting (V1 macOS backend, comparable with
+    published numbers); xgb = genuine XGBoost available on Linux; mlp_gpu is a torch
+    MLP trained on CUDA when available.
+  fixed_hyperparameters: true
+  test_set_used_for_tuning: false
+  model_params:
+    ridge:
+      alpha: 1.0
+    rf:
+      n_estimators: 120
+      min_samples_leaf: 2
+      n_jobs: -1
+      random_state: 0
+    hgb:
+      max_iter: 400
+      max_depth: 6
+      learning_rate: 0.08
+      l2_regularization: 1.0
+      random_state: 0
+    xgb:
+      n_estimators: 400
+      max_depth: 6
+      learning_rate: 0.08
+      subsample: 0.9
+      colsample_bytree: 0.9
+      reg_lambda: 1.0
+      tree_method: hist
+      random_state: 0
+    mlp_gpu:
+      hidden:
+      - 128
+      - 64
+      max_iter: 400
+      lr: 0.001
+  target_transform: log1p
+  prediction_clip:
+  - 0
+  - null
+  preprocessing: median imputation + standardisation, fit on training split only
+stage: EXP-01

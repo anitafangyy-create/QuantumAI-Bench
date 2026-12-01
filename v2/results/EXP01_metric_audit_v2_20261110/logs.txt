@@ -1,0 +1,44 @@
+07:20:03 EXP-01 start (V2 metrics, full four-protocol rerun)
+07:20:03 merged feasible rows=202554 circuits=7502
+07:20:28   20 fits done (25s)
+07:20:48   40 fits done (45s)
+07:21:09   60 fits done (66s)
+07:21:30   80 fits done (87s)
+07:21:51   100 fits done (108s)
+07:22:15   120 fits done (132s)
+07:22:38   140 fits done (155s)
+07:23:00   160 fits done (177s)
+07:23:22   180 fits done (199s)
+07:23:43   200 fits done (220s)
+07:24:04   220 fits done (241s)
+07:24:21 predictions: 2460240 rows from 230 fits in 258s
+07:24:28 predictions_original.csv: 841860 rows (crosssrc / T-count)
+07:24:28 metrics_by_protocol.csv: 35 rows
+07:25:07 two-stage threshold taus: {'grouped_42': 0.05, 'grouped_123': 0.05, 'grouped_2026': 0.05, 'grouped_2027': 0.05, 'grouped_2028': 0.05, 'scale_-1': 0.05, 'crosssrc_-1': 0.05}
+07:25:18   bootstrap done: hgb
+07:25:29   bootstrap done: mlp_gpu
+07:25:40   bootstrap done: rf
+07:25:51   bootstrap done: ridge
+07:26:02   bootstrap done: xgb
+10:12:44 EXP-01 start (V2 metrics, full four-protocol rerun)
+10:12:45 merged feasible rows=202554 circuits=7502
+10:13:07   20 fits done (22s)
+10:13:28   40 fits done (43s)
+10:13:49   60 fits done (64s)
+10:14:10   80 fits done (86s)
+10:14:32   100 fits done (107s)
+10:14:54   120 fits done (129s)
+10:15:16   140 fits done (151s)
+10:15:37   160 fits done (173s)
+10:15:59   180 fits done (194s)
+10:16:20   200 fits done (215s)
+10:16:40   220 fits done (235s)
+10:16:54 predictions: 2460240 rows from 230 fits in 250s
+10:17:01 predictions_original.csv: 841860 rows (crosssrc / T-count)
+10:17:02 metrics_by_protocol.csv: 35 rows
+10:17:35 two-stage threshold taus: {'grouped_42': 0.05, 'grouped_123': 0.05, 'grouped_2026': 0.05, 'grouped_2027': 0.05, 'grouped_2028': 0.05, 'scale_-1': 0.05, 'crosssrc_-1': 0.05}
+10:17:48   bootstrap done: hgb
+10:18:02   bootstrap done: mlp_gpu
+10:18:15   bootstrap done: rf
+10:18:27   bootstrap done: ridge
+10:18:41   bootstrap done: xgb

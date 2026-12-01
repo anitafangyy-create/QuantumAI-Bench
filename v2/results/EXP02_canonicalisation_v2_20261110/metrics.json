@@ -1,0 +1,33 @@
+{
+  "n_tasks": 7502,
+  "transpile_success": 7502,
+  "transpile_failed": 0,
+  "semantic_validation_attempted": 2737,
+  "semantic_validation_passed": 2695,
+  "semantic_validation_failed": 42,
+  "semantic_skipped_large_circuits": 4759,
+  "mean_transpile_runtime_s": 0.25384691495601175,
+  "basis": [
+    "rz",
+    "sx",
+    "x",
+    "cx"
+  ],
+  "questions": {
+    "q1_representation_shift_correlates_with_error": "reported via feature_drift.csv + C0 baseline",
+    "q2_canonicalisation_reduces_drift": {
+      "C0_max_KS": 0.8557108488944897,
+      "C1_max_KS": 0.6177759957230686,
+      "reduced": true
+    },
+    "q3_canonicalisation_improves_prediction": {
+      "C0_mean_mdale": 1.1834845488596648,
+      "C1_mean_mdale": 0.5702655875560929,
+      "improved": true
+    },
+    "q4_cost_worth_it": {
+      "mean_transpile_runtime_s": 0.25384691495601175,
+      "note": "compare with EXP-04 feature-extraction cost"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "v1_tables": {
+    "circuit_features_rows": 7502,
+    "circuit_features_unique_ids": 7502,
+    "logical_rows": 22506,
+    "fault_tolerant_rows": 202554,
+    "manifest_rows": 7654,
+    "merged_feasible_rows": 202554
+  },
+  "identity": {
+    "duplicate_circuit_ids_in_features": 0,
+    "algorithms_in_features": 192,
+    "algorithms_in_logical": 192,
+    "algorithm_nulls": 0,
+    "duplicate_hash_rows": 399,
+    "duplicate_hash_groups": 19,
+    "duplicate_hash_excess_rows": 380,
+    "duplicate_hash_sources": {
+      "MQT_Bench": 399
+    },
+    "qasm_files_missing_after_rebase": 0
+  },
+  "label_layers": {
+    "precision_levels": [
+      1e-09,
+      1e-06,
+      0.001
+    ],
+    "expected_logical_rows_per_circuit": 3,
+    "logical_rows_check": true,
+    "physical_configs_per_(p,budget)": 9,
+    "physical_error_rates": [
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "logical_error_budgets": [
+      1e-09,
+      1e-06,
+      0.001
+    ],
+    "physical_rows_check": true,
+    "zero_t_label_rows": 3204,
+    "all_clifford_circuits": 1068,
+    "precision_monotonicity_violations": 0,
+    "logical_anomaly_rows": 0
+  },
+  "split": {
+    "seed": 42,
+    "train_rows": 23922,
+    "test_rows": 10260,
+    "train_circuits": 886,
+    "test_circuits": 380,
+    "circuit_id_overlap": 0,
+    "shared_hash_groups": 19,
+    "test_circuits_with_train_hash": 130,
+    "circuit_grouping_ok": true
+  },
+  "physical_anomalies": {
+    "rows_per_(circuit,epsilon)_mismatch": 0,
+    "negative_values": 0,
+    "nonfinite_values": 0,
+    "infeasible_rows": 0,
+    "duplicate_sample_id": 0
+  },
+  "inventory_n_files": 127,
+  "missing_qasm_examples": [],
+  "protocol_rerun": "EXP-01 reruns all four V1 protocols with the unified V2 model registry; EXP-00 only validates inputs"
+}

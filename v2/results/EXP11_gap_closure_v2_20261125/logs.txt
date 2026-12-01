@@ -1,0 +1,27 @@
+04:03:42 Part A: 3 epsilon variants, 2 contrasts
+04:03:46   B raw22/grouped_by_circuit/physical_qubits/ridge: coverage=0.990 width=1.989 dex
+04:04:21   B raw22/grouped_by_circuit/physical_qubits/rf: coverage=0.961 width=0.795 dex
+04:04:22   B raw22/grouped_by_circuit/runtime_seconds/ridge: coverage=0.999 width=9.346 dex
+04:05:00   B raw22/grouped_by_circuit/runtime_seconds/rf: coverage=0.977 width=0.705 dex
+04:05:01   B raw22/heldout_config_extremes/physical_qubits/ridge: coverage=0.989 width=2.110 dex
+04:05:32   B raw22/heldout_config_extremes/physical_qubits/rf: coverage=0.986 width=0.921 dex
+04:05:32   B raw22/heldout_config_extremes/runtime_seconds/ridge: coverage=0.996 width=9.346 dex
+04:06:05   B raw22/heldout_config_extremes/runtime_seconds/rf: coverage=0.995 width=8.628 dex
+04:06:08   B full28/grouped_by_circuit/physical_qubits/ridge: coverage=0.993 width=1.925 dex
+04:06:45   B full28/grouped_by_circuit/physical_qubits/rf: coverage=0.989 width=0.395 dex
+04:06:46   B full28/grouped_by_circuit/runtime_seconds/ridge: coverage=0.998 width=9.347 dex
+04:07:26   B full28/grouped_by_circuit/runtime_seconds/rf: coverage=0.966 width=0.303 dex
+04:07:27   B full28/heldout_config_extremes/physical_qubits/ridge: coverage=0.989 width=2.047 dex
+04:08:01   B full28/heldout_config_extremes/physical_qubits/rf: coverage=0.993 width=0.890 dex
+04:08:02   B full28/heldout_config_extremes/runtime_seconds/ridge: coverage=0.996 width=9.347 dex
+04:08:39   B full28/heldout_config_extremes/runtime_seconds/rf: coverage=0.995 width=8.628 dex
+04:08:51   C logical_t_count/hgb: row cov=0.998 circuit cov=0.993 width=2.717 dex upper U10=0.0000
+04:08:51   C logical_t_count/mlp_gpu: row cov=0.931 circuit cov=0.915 width=7.946 dex upper U10=0.0000
+04:08:52   C logical_t_count/rf: row cov=0.989 circuit cov=0.978 width=2.752 dex upper U10=0.0000
+04:08:52   C logical_t_count/ridge: row cov=0.970 circuit cov=0.966 width=9.599 dex upper U10=0.0000
+04:08:52   C logical_t_count/xgb: row cov=0.971 circuit cov=0.952 width=2.614 dex upper U10=0.0000
+04:08:52   C physical_qubits/hgb: row cov=0.999 circuit cov=0.989 width=1.264 dex upper U10=0.0000
+04:08:52   C physical_qubits/mlp_gpu: row cov=0.960 circuit cov=0.899 width=2.544 dex upper U10=0.0000
+04:08:52   C physical_qubits/rf: row cov=0.999 circuit cov=0.980 width=1.428 dex upper U10=0.0000
+04:08:52   C physical_qubits/ridge: row cov=1.000 circuit cov=1.000 width=11.079 dex upper U10=0.0000
+04:08:52   C physical_qubits/xgb: row cov=1.000 circuit cov=1.000 width=1.479 dex upper U10=0.0000

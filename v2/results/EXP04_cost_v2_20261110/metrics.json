@@ -1,0 +1,71 @@
+{
+  "n_circuits": 300,
+  "n_repeats": 5,
+  "n_timed_measurements": 1500,
+  "extended_legal_configs": 150,
+  "median_stage_times_s": {
+    "parse_time": 0.004346558591350913,
+    "transpile_time": 0.0054259670432657,
+    "raw_feature_time": 0.013690392253920436,
+    "decompose_time": 0.0876341403927654,
+    "accounting_time": 1.8450897186994553e-05,
+    "inference_time": 2.120458520948887e-05
+  },
+  "decomposition_coverage": {
+    "median_nonclifford_rz": 153.0,
+    "median_unique_angles_used": 4.0,
+    "circuits_with_truncated_angles": 60,
+    "max_angles_per_circuit": 48
+  },
+  "break_even": [
+    {
+      "surrogate_pipeline": "C_surrogate_raw",
+      "comparison": "A_full",
+      "break_even_K": 1,
+      "tested_K": [
+        1,
+        10,
+        27,
+        100,
+        150
+      ]
+    },
+    {
+      "surrogate_pipeline": "C_surrogate_raw",
+      "comparison": "B_reuse",
+      "break_even_K": 1,
+      "tested_K": [
+        1,
+        10,
+        27,
+        100,
+        150
+      ]
+    },
+    {
+      "surrogate_pipeline": "C_surrogate_full",
+      "comparison": "A_full",
+      "break_even_K": 10,
+      "tested_K": [
+        1,
+        10,
+        27,
+        100,
+        150
+      ]
+    },
+    {
+      "surrogate_pipeline": "C_surrogate_full",
+      "comparison": "B_reuse",
+      "break_even_K": "No observed break-even within tested workload range",
+      "tested_K": [
+        1,
+        10,
+        27,
+        100,
+        150
+      ]
+    }
+  ],
+  "caveat": "Decomposition is measured on the V1-equivalent {rz,sx,x,cx} canonical circuit, not on raw QASM; at most 48 distinct non-Clifford angles per circuit are synthesised, so the reported decomposition cost is an explicit LOWER BOUND and circuits with truncated angles are counted. K=100/150/500 are modelled from measured per-stage times; the 500-call row is a repeated batch workload, not 500 independent physical configurations. Break-even is reported against both the non-reusing baseline A_full and the reuse baseline B_reuse."
+}

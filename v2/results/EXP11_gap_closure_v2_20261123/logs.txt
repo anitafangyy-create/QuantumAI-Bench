@@ -1,0 +1,27 @@
+09:26:53 Part A: 3 epsilon variants, 2 contrasts
+09:26:56   B raw22/grouped_by_circuit/physical_qubits/ridge: coverage=0.892 width=0.979 dex
+09:27:32   B raw22/grouped_by_circuit/physical_qubits/rf: coverage=0.886 width=0.318 dex
+09:27:33   B raw22/grouped_by_circuit/runtime_seconds/ridge: coverage=0.885 width=9.026 dex
+09:28:18   B raw22/grouped_by_circuit/runtime_seconds/rf: coverage=0.924 width=0.057 dex
+09:28:19   B raw22/heldout_config_extremes/physical_qubits/ridge: coverage=0.900 width=1.223 dex
+09:28:47   B raw22/heldout_config_extremes/physical_qubits/rf: coverage=0.902 width=0.807 dex
+09:28:48   B raw22/heldout_config_extremes/runtime_seconds/ridge: coverage=0.897 width=9.122 dex
+09:29:26   B raw22/heldout_config_extremes/runtime_seconds/rf: coverage=0.900 width=8.391 dex
+09:29:31   B full28/grouped_by_circuit/physical_qubits/ridge: coverage=0.900 width=0.958 dex
+09:30:20   B full28/grouped_by_circuit/physical_qubits/rf: coverage=0.903 width=0.055 dex
+09:30:22   B full28/grouped_by_circuit/runtime_seconds/ridge: coverage=0.885 width=9.026 dex
+09:31:01   B full28/grouped_by_circuit/runtime_seconds/rf: coverage=0.914 width=0.024 dex
+09:31:03   B full28/heldout_config_extremes/physical_qubits/ridge: coverage=0.898 width=1.169 dex
+09:31:41   B full28/heldout_config_extremes/physical_qubits/rf: coverage=0.900 width=0.776 dex
+09:31:42   B full28/heldout_config_extremes/runtime_seconds/ridge: coverage=0.896 width=9.121 dex
+09:32:23   B full28/heldout_config_extremes/runtime_seconds/rf: coverage=0.900 width=8.391 dex
+09:32:39   C logical_t_count/hgb: coverage=0.948 width=2.565 dex upper U10=0.0000
+09:32:39   C logical_t_count/mlp_gpu: coverage=0.953 width=7.443 dex upper U10=0.0000
+09:32:39   C logical_t_count/rf: coverage=0.884 width=2.719 dex upper U10=0.0000
+09:32:42   C logical_t_count/ridge: coverage=0.933 width=9.074 dex upper U10=0.0000
+09:32:42   C logical_t_count/xgb: coverage=0.907 width=2.562 dex upper U10=0.0000
+09:32:42   C physical_qubits/hgb: coverage=0.903 width=0.936 dex upper U10=0.0000
+09:32:42   C physical_qubits/mlp_gpu: coverage=0.902 width=2.047 dex upper U10=0.0000
+09:32:42   C physical_qubits/rf: coverage=0.902 width=1.074 dex upper U10=0.0000
+09:32:43   C physical_qubits/ridge: coverage=0.906 width=9.710 dex upper U10=0.0000
+09:32:43   C physical_qubits/xgb: coverage=0.900 width=0.969 dex upper U10=0.0000

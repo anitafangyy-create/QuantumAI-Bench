@@ -1,0 +1,274 @@
+{
+  "n_runs": 1840,
+  "ratios": [
+    0.0,
+    0.001,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "methods": [
+    "zero_shot",
+    "target_only",
+    "target_augmentation",
+    "mixed_source"
+  ],
+  "models": [
+    "ridge",
+    "rf",
+    "hgb",
+    "xgb",
+    "mlp_gpu"
+  ],
+  "feature_tiers": [
+    "raw22"
+  ],
+  "split_audit": [
+    {
+      "seed": 0,
+      "n_test_families": 49,
+      "n_pool_families": 35,
+      "n_test_circuits": 1878,
+      "n_pool_circuits": 4358,
+      "n_test_rows": 50706,
+      "test_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;gate_circuit;ghz_state;l10;l11;l117;l12;l127;l14;l142;l144;l147;l149;l15;l16;l160;l17;l19;l2;l207;l22;l23;l239;l29;l33;l4;l40;l48;l54;l56;l6;l65;l7;l78;l8;l92;l94;l98;multi_simon;quantum_fourier_transform;random_number_generator;s100001;s1110010;s1220;universal_1;w_state",
+      "pool_families": "grover;l1;l121;l129;l13;l158;l18;l20;l21;l213;l219;l24;l26;l3;l31;l45;l46;l5;l53;l55;l64;l69;l70;l71;l74;l85;l9;qkd;s00;s00110010;s0100;s021;superdense_coding;swap_test;triangle",
+      "family_overlap": 0
+    },
+    {
+      "seed": 1,
+      "n_test_families": 15,
+      "n_pool_families": 69,
+      "n_test_circuits": 3872,
+      "n_pool_circuits": 2364,
+      "n_test_rows": 104544,
+      "test_families": "grover;l10;l129;l14;l142;l22;l23;l45;l69;l7;l9;random_number_generator;s00110010;superdense_coding;w_state",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;gate_circuit;ghz_state;l1;l11;l117;l12;l121;l127;l13;l144;l147;l149;l15;l158;l16;l160;l17;l18;l19;l2;l20;l207;l21;l213;l219;l239;l24;l26;l29;l3;l31;l33;l4;l40;l46;l48;l5;l53;l54;l55;l56;l6;l64;l65;l70;l71;l74;l78;l8;l85;l92;l94;l98;multi_simon;qkd;quantum_fourier_transform;s00;s0100;s021;s100001;s1110010;s1220;swap_test;triangle;universal_1",
+      "family_overlap": 0
+    },
+    {
+      "seed": 2,
+      "n_test_families": 29,
+      "n_pool_families": 55,
+      "n_test_circuits": 4377,
+      "n_pool_circuits": 1859,
+      "n_test_rows": 118179,
+      "test_families": "ghz_state;grover;l1;l12;l127;l129;l144;l147;l15;l22;l23;l26;l3;l33;l45;l5;l53;l56;l6;l65;l8;l85;l94;qkd;quantum_fourier_transform;random_number_generator;s100001;s1110010;universal_1",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;gate_circuit;l10;l11;l117;l121;l13;l14;l142;l149;l158;l16;l160;l17;l18;l19;l2;l20;l207;l21;l213;l219;l239;l24;l29;l31;l4;l40;l46;l48;l54;l55;l64;l69;l7;l70;l71;l74;l78;l9;l92;l98;multi_simon;s00;s00110010;s0100;s021;s1220;superdense_coding;swap_test;triangle;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 3,
+      "n_test_families": 43,
+      "n_pool_families": 41,
+      "n_test_circuits": 4703,
+      "n_pool_circuits": 1533,
+      "n_test_rows": 126981,
+      "test_families": "bernstein_vazirani;deutsch_jozsa;diffusion_operator;gate_circuit;grover;l12;l142;l144;l158;l16;l17;l19;l2;l207;l21;l22;l23;l24;l26;l31;l33;l4;l40;l5;l53;l55;l56;l6;l65;l69;l70;l78;l8;l85;l92;multi_simon;s00110010;s021;s1220;superdense_coding;swap_test;triangle;w_state",
+      "pool_families": "clifford_2;ghz_state;l1;l10;l11;l117;l121;l127;l129;l13;l14;l147;l149;l15;l160;l18;l20;l213;l219;l239;l29;l3;l45;l46;l48;l54;l64;l7;l71;l74;l9;l94;l98;qkd;quantum_fourier_transform;random_number_generator;s00;s0100;s100001;s1110010;universal_1",
+      "family_overlap": 0
+    },
+    {
+      "seed": 4,
+      "n_test_families": 48,
+      "n_pool_families": 36,
+      "n_test_circuits": 1914,
+      "n_pool_circuits": 4322,
+      "n_test_rows": 51678,
+      "test_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;ghz_state;l1;l10;l12;l121;l127;l129;l14;l144;l147;l15;l16;l160;l18;l19;l207;l21;l219;l22;l23;l24;l26;l29;l3;l33;l4;l40;l45;l46;l48;l5;l53;l54;l65;l69;l7;l9;random_number_generator;s00;s021;s1110010;swap_test;triangle;w_state",
+      "pool_families": "gate_circuit;grover;l11;l117;l13;l142;l149;l158;l17;l2;l20;l213;l239;l31;l55;l56;l6;l64;l70;l71;l74;l78;l8;l85;l92;l94;l98;multi_simon;qkd;quantum_fourier_transform;s00110010;s0100;s100001;s1220;superdense_coding;universal_1",
+      "family_overlap": 0
+    },
+    {
+      "seed": 5,
+      "n_test_families": 39,
+      "n_pool_families": 45,
+      "n_test_circuits": 4275,
+      "n_pool_circuits": 1961,
+      "n_test_rows": 115425,
+      "test_families": "diffusion_operator;gate_circuit;grover;l11;l12;l121;l142;l15;l158;l160;l18;l19;l20;l207;l21;l213;l23;l26;l29;l31;l33;l40;l46;l48;l53;l65;l69;l71;l74;l8;l92;l94;l98;quantum_fourier_transform;s00;s0100;s021;triangle;w_state",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;ghz_state;l1;l10;l117;l127;l129;l13;l14;l144;l147;l149;l16;l17;l2;l219;l22;l239;l24;l3;l4;l45;l5;l54;l55;l56;l6;l64;l7;l70;l78;l85;l9;multi_simon;qkd;random_number_generator;s00110010;s100001;s1110010;s1220;superdense_coding;swap_test;universal_1",
+      "family_overlap": 0
+    },
+    {
+      "seed": 6,
+      "n_test_families": 8,
+      "n_pool_families": 76,
+      "n_test_circuits": 3538,
+      "n_pool_circuits": 2698,
+      "n_test_rows": 95526,
+      "test_families": "grover;l12;l17;l56;qkd;random_number_generator;universal_1;w_state",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;gate_circuit;ghz_state;l1;l10;l11;l117;l121;l127;l129;l13;l14;l142;l144;l147;l149;l15;l158;l16;l160;l18;l19;l2;l20;l207;l21;l213;l219;l22;l23;l239;l24;l26;l29;l3;l31;l33;l4;l40;l45;l46;l48;l5;l53;l54;l55;l6;l64;l65;l69;l7;l70;l71;l74;l78;l8;l85;l9;l92;l94;l98;multi_simon;quantum_fourier_transform;s00;s00110010;s0100;s021;s100001;s1110010;s1220;superdense_coding;swap_test;triangle",
+      "family_overlap": 0
+    },
+    {
+      "seed": 7,
+      "n_test_families": 25,
+      "n_pool_families": 59,
+      "n_test_circuits": 4062,
+      "n_pool_circuits": 2174,
+      "n_test_rows": 109674,
+      "test_families": "clifford_2;deutsch_jozsa;gate_circuit;grover;l1;l117;l121;l14;l142;l147;l16;l160;l18;l2;l213;l29;l33;l53;l54;l55;s0100;s021;s100001;s1110010;swap_test",
+      "pool_families": "bernstein_vazirani;diffusion_operator;ghz_state;l10;l11;l12;l127;l129;l13;l144;l149;l15;l158;l17;l19;l20;l207;l21;l219;l22;l23;l239;l24;l26;l3;l31;l4;l40;l45;l46;l48;l5;l56;l6;l64;l65;l69;l7;l70;l71;l74;l78;l8;l85;l9;l92;l94;l98;multi_simon;qkd;quantum_fourier_transform;random_number_generator;s00;s00110010;s1220;superdense_coding;triangle;universal_1;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 8,
+      "n_test_families": 41,
+      "n_pool_families": 43,
+      "n_test_circuits": 4641,
+      "n_pool_circuits": 1595,
+      "n_test_rows": 125307,
+      "test_families": "bernstein_vazirani;clifford_2;diffusion_operator;gate_circuit;ghz_state;grover;l121;l127;l13;l14;l147;l2;l207;l219;l23;l239;l33;l45;l46;l48;l5;l53;l55;l6;l64;l65;l69;l7;l70;l74;l78;l85;l9;l94;qkd;random_number_generator;s00;s00110010;superdense_coding;swap_test;w_state",
+      "pool_families": "deutsch_jozsa;l1;l10;l11;l117;l12;l129;l142;l144;l149;l15;l158;l16;l160;l17;l18;l19;l20;l21;l213;l22;l24;l26;l29;l3;l31;l4;l40;l54;l56;l71;l8;l92;l98;multi_simon;quantum_fourier_transform;s0100;s021;s100001;s1110010;s1220;triangle;universal_1",
+      "family_overlap": 0
+    },
+    {
+      "seed": 9,
+      "n_test_families": 22,
+      "n_pool_families": 62,
+      "n_test_circuits": 4205,
+      "n_pool_circuits": 2031,
+      "n_test_rows": 113535,
+      "test_families": "clifford_2;gate_circuit;grover;l127;l14;l144;l15;l18;l21;l23;l3;l5;l55;l6;l70;l98;qkd;s00110010;s0100;s1220;swap_test;universal_1",
+      "pool_families": "bernstein_vazirani;deutsch_jozsa;diffusion_operator;ghz_state;l1;l10;l11;l117;l12;l121;l129;l13;l142;l147;l149;l158;l16;l160;l17;l19;l2;l20;l207;l213;l219;l22;l239;l24;l26;l29;l31;l33;l4;l40;l45;l46;l48;l53;l54;l56;l64;l65;l69;l7;l71;l74;l78;l8;l85;l9;l92;l94;multi_simon;quantum_fourier_transform;random_number_generator;s00;s021;s100001;s1110010;superdense_coding;triangle;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 10,
+      "n_test_families": 43,
+      "n_pool_families": 41,
+      "n_test_circuits": 1928,
+      "n_pool_circuits": 4308,
+      "n_test_rows": 52056,
+      "test_families": "deutsch_jozsa;gate_circuit;ghz_state;l1;l10;l11;l117;l12;l127;l16;l17;l18;l19;l2;l20;l207;l219;l24;l29;l3;l33;l4;l40;l46;l5;l6;l64;l69;l7;l70;l71;l74;l85;l94;l98;multi_simon;qkd;random_number_generator;s00110010;s100001;s1110010;triangle;universal_1",
+      "pool_families": "bernstein_vazirani;clifford_2;diffusion_operator;grover;l121;l129;l13;l14;l142;l144;l147;l149;l15;l158;l160;l21;l213;l22;l23;l239;l26;l31;l45;l48;l53;l54;l55;l56;l65;l78;l8;l9;l92;quantum_fourier_transform;s00;s0100;s021;s1220;superdense_coding;swap_test;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 11,
+      "n_test_families": 6,
+      "n_pool_families": 78,
+      "n_test_circuits": 3474,
+      "n_pool_circuits": 2762,
+      "n_test_rows": 93798,
+      "test_families": "grover;l11;l23;l64;l70;superdense_coding",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;gate_circuit;ghz_state;l1;l10;l117;l12;l121;l127;l129;l13;l14;l142;l144;l147;l149;l15;l158;l16;l160;l17;l18;l19;l2;l20;l207;l21;l213;l219;l22;l239;l24;l26;l29;l3;l31;l33;l4;l40;l45;l46;l48;l5;l53;l54;l55;l56;l6;l65;l69;l7;l71;l74;l78;l8;l85;l9;l92;l94;l98;multi_simon;qkd;quantum_fourier_transform;random_number_generator;s00;s00110010;s0100;s021;s100001;s1110010;s1220;swap_test;triangle;universal_1;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 12,
+      "n_test_families": 10,
+      "n_pool_families": 74,
+      "n_test_circuits": 3531,
+      "n_pool_circuits": 2705,
+      "n_test_rows": 95337,
+      "test_families": "diffusion_operator;gate_circuit;grover;l149;l21;l4;l55;qkd;s021;superdense_coding",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;ghz_state;l1;l10;l11;l117;l12;l121;l127;l129;l13;l14;l142;l144;l147;l15;l158;l16;l160;l17;l18;l19;l2;l20;l207;l213;l219;l22;l23;l239;l24;l26;l29;l3;l31;l33;l40;l45;l46;l48;l5;l53;l54;l56;l6;l64;l65;l69;l7;l70;l71;l74;l78;l8;l85;l9;l92;l94;l98;multi_simon;quantum_fourier_transform;random_number_generator;s00;s00110010;s0100;s100001;s1110010;s1220;swap_test;triangle;universal_1;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 13,
+      "n_test_families": 28,
+      "n_pool_families": 56,
+      "n_test_circuits": 4118,
+      "n_pool_circuits": 2118,
+      "n_test_rows": 111186,
+      "test_families": "clifford_2;grover;l127;l142;l158;l16;l17;l2;l20;l219;l22;l239;l24;l40;l45;l48;l5;l6;l64;l70;l71;l94;quantum_fourier_transform;s00;s0100;superdense_coding;universal_1;w_state",
+      "pool_families": "bernstein_vazirani;deutsch_jozsa;diffusion_operator;gate_circuit;ghz_state;l1;l10;l11;l117;l12;l121;l129;l13;l14;l144;l147;l149;l15;l160;l18;l19;l207;l21;l213;l23;l26;l29;l3;l31;l33;l4;l46;l53;l54;l55;l56;l65;l69;l7;l74;l78;l8;l85;l9;l92;l98;multi_simon;qkd;random_number_generator;s00110010;s021;s100001;s1110010;s1220;swap_test;triangle",
+      "family_overlap": 0
+    },
+    {
+      "seed": 14,
+      "n_test_families": 5,
+      "n_pool_families": 79,
+      "n_test_circuits": 3396,
+      "n_pool_circuits": 2840,
+      "n_test_rows": 91692,
+      "test_families": "deutsch_jozsa;grover;l8;s1220;universal_1",
+      "pool_families": "bernstein_vazirani;clifford_2;diffusion_operator;gate_circuit;ghz_state;l1;l10;l11;l117;l12;l121;l127;l129;l13;l14;l142;l144;l147;l149;l15;l158;l16;l160;l17;l18;l19;l2;l20;l207;l21;l213;l219;l22;l23;l239;l24;l26;l29;l3;l31;l33;l4;l40;l45;l46;l48;l5;l53;l54;l55;l56;l6;l64;l65;l69;l7;l70;l71;l74;l78;l85;l9;l92;l94;l98;multi_simon;qkd;quantum_fourier_transform;random_number_generator;s00;s00110010;s0100;s021;s100001;s1110010;superdense_coding;swap_test;triangle;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 15,
+      "n_test_families": 44,
+      "n_pool_families": 40,
+      "n_test_circuits": 4927,
+      "n_pool_circuits": 1309,
+      "n_test_rows": 133029,
+      "test_families": "bernstein_vazirani;deutsch_jozsa;ghz_state;grover;l1;l10;l12;l127;l13;l14;l147;l158;l16;l160;l17;l18;l207;l21;l213;l22;l23;l26;l31;l45;l48;l5;l54;l56;l65;l74;l8;l85;l9;l92;l98;multi_simon;quantum_fourier_transform;random_number_generator;s00;s0100;s100001;s1220;universal_1;w_state",
+      "pool_families": "clifford_2;diffusion_operator;gate_circuit;l11;l117;l121;l129;l142;l144;l149;l15;l19;l2;l20;l219;l239;l24;l29;l3;l33;l4;l40;l46;l53;l55;l6;l64;l69;l7;l70;l71;l78;l94;qkd;s00110010;s021;s1110010;superdense_coding;swap_test;triangle",
+      "family_overlap": 0
+    },
+    {
+      "seed": 16,
+      "n_test_families": 24,
+      "n_pool_families": 60,
+      "n_test_circuits": 4325,
+      "n_pool_circuits": 1911,
+      "n_test_rows": 116775,
+      "test_families": "diffusion_operator;gate_circuit;grover;l1;l10;l12;l129;l14;l149;l158;l16;l160;l19;l20;l23;l3;l31;l48;l5;l69;l74;l78;qkd;random_number_generator",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;ghz_state;l11;l117;l121;l127;l13;l142;l144;l147;l15;l17;l18;l2;l207;l21;l213;l219;l22;l239;l24;l26;l29;l33;l4;l40;l45;l46;l53;l54;l55;l56;l6;l64;l65;l7;l70;l71;l8;l85;l9;l92;l94;l98;multi_simon;quantum_fourier_transform;s00;s00110010;s0100;s021;s100001;s1110010;s1220;superdense_coding;swap_test;triangle;universal_1;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 17,
+      "n_test_families": 43,
+      "n_pool_families": 41,
+      "n_test_circuits": 1875,
+      "n_pool_circuits": 4361,
+      "n_test_rows": 50625,
+      "test_families": "deutsch_jozsa;ghz_state;l1;l12;l127;l129;l13;l142;l147;l149;l158;l16;l18;l19;l207;l21;l213;l23;l26;l3;l33;l4;l45;l46;l5;l54;l55;l56;l6;l64;l7;l70;l71;l74;l78;l85;l92;qkd;quantum_fourier_transform;random_number_generator;s1220;superdense_coding;triangle",
+      "pool_families": "bernstein_vazirani;clifford_2;diffusion_operator;gate_circuit;grover;l10;l11;l117;l121;l14;l144;l15;l160;l17;l2;l20;l219;l22;l239;l24;l29;l31;l40;l48;l53;l65;l69;l8;l9;l94;l98;multi_simon;s00;s00110010;s0100;s021;s100001;s1110010;swap_test;universal_1;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 18,
+      "n_test_families": 19,
+      "n_pool_families": 65,
+      "n_test_circuits": 3915,
+      "n_pool_circuits": 2321,
+      "n_test_rows": 105705,
+      "test_families": "gate_circuit;grover;l1;l129;l13;l19;l2;l53;l56;l65;l71;l85;quantum_fourier_transform;random_number_generator;s00110010;s0100;s100001;superdense_coding;swap_test",
+      "pool_families": "bernstein_vazirani;clifford_2;deutsch_jozsa;diffusion_operator;ghz_state;l10;l11;l117;l12;l121;l127;l14;l142;l144;l147;l149;l15;l158;l16;l160;l17;l18;l20;l207;l21;l213;l219;l22;l23;l239;l24;l26;l29;l3;l31;l33;l4;l40;l45;l46;l48;l5;l54;l55;l6;l64;l69;l7;l70;l74;l78;l8;l9;l92;l94;l98;multi_simon;qkd;s00;s021;s1110010;s1220;triangle;universal_1;w_state",
+      "family_overlap": 0
+    },
+    {
+      "seed": 19,
+      "n_test_families": 17,
+      "n_pool_families": 67,
+      "n_test_circuits": 4021,
+      "n_pool_circuits": 2215,
+      "n_test_rows": 108567,
+      "test_families": "clifford_2;diffusion_operator;gate_circuit;grover;l1;l13;l14;l160;l22;l40;l46;l6;qkd;quantum_fourier_transform;random_number_generator;s0100;swap_test",
+      "pool_families": "bernstein_vazirani;deutsch_jozsa;ghz_state;l10;l11;l117;l12;l121;l127;l129;l142;l144;l147;l149;l15;l158;l16;l17;l18;l19;l2;l20;l207;l21;l213;l219;l23;l239;l24;l26;l29;l3;l31;l33;l4;l45;l48;l5;l53;l54;l55;l56;l64;l65;l69;l7;l70;l71;l74;l78;l8;l85;l9;l92;l94;l98;multi_simon;s00;s00110010;s021;s100001;s1110010;s1220;superdense_coding;triangle;universal_1;w_state",
+      "family_overlap": 0
+    }
+  ],
+  "interpretation_note": "Calibration and test circuits share no algorithm family (algorithm and coarse prefix levels). Near-zero error under this protocol would indicate real transfer; a large gap to the circuit-disjoint EXP-03 baseline means EXP-03's near-zero few-shot results were family leakage, not transfer."
+}

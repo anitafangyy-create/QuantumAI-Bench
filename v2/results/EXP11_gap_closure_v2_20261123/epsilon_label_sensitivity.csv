@@ -1,0 +1,4 @@
+synthesis_epsilon,n_rows,n_circuits,median_runtime_seconds,median_physical_qubits,median_code_distance,epsilon_bin
+1e-09,368320,7502,0.026282,9234.0,13.0,eps=1e-09
+1e-06,368422,7502,0.018071999999999998,8788.0,13.0,eps=1e-06
+0.001,368458,7502,0.009214,6750.0,11.0,eps=0.001
