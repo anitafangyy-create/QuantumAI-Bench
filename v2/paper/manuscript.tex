@@ -162,10 +162,13 @@ $F_{10}$ $0.446\!\to\!0.294$ on an identical test set). (v)~Once qubits, gate
 count and depth are controlled, interaction-graph descriptors add no
 cross-source gain to any non-linear back-end. (vi)~Computational advantage is
 conditional, and its thresholds are model estimates rather than measurements:
-under four defensible timing conventions, per-program retraining puts tree-model
-break-even between $K\!=\!16$ and $K\!=\!24$, amortisation over ten programs at
-$K\!=\!2$--$4$, and $K\!=\!1$ only at $\ge\!100$ programs; decomposition reuse
-is never beaten by the decomposition-aware surrogate under any of them. The
+under four defensible timing conventions, per-program retraining puts the two
+tree ensembles at $K\!=\!16$--$22$ when the pipeline is synthesis-free and
+$K\!=\!17$--$24$ when it still runs the decomposition, with XGBoost an order
+of magnitude lower and ridge lower still, ten-program amortisation at
+$K\!=\!2$--$4$, and
+$K\!=\!1$ only at $\ge\!100$ programs; decomposition reuse is never beaten by
+the decomposition-aware surrogate under any of them. The
 contribution is therefore an
 applicability condition rather than a model: a synthesis-free structural
 surrogate is useful for screening many error-correcting-code configurations of
@@ -432,15 +435,16 @@ HGB MdAPE $42.7\%$~$[42.7,74.8]$ and MdALE$_{\text{clip}}$ $0.242$~$[0.242,0.360
 Family-cluster intervals---resampling the $84$ coarse algorithm families,
 the unit a new corpus actually changes, again $2{,}000$ replicates at seed
 $42$---are far wider: RF MdALE$_{\text{clip}}$
-point estimate $0.336$ with $95\%$ interval $[0.057,0.937]$, HGB $0.327$ with
-$[0.169,0.695]$. Two caveats on how to read them. The resampling unit is the
+point estimate $0.336$ with a $95\%$ family-resampling percentile interval
+$[0.057,0.937]$, HGB $0.327$ with $[0.169,0.695]$. Two caveats on how to read them. The resampling unit is the
 family, so the interval quantifies how far the estimate moves when the family
 mix changes; it is \emph{not} a prediction interval for an unseen corpus, and it
 does not transfer to a source pair other than MQT~Bench$\to$QCircuitBench. And
 with $84$ families of very unequal size, the tails are thin: the upper bound is
-driven by a handful of large unseen families, which is why we report it as an
-order-of-magnitude statement ($0.06$--$0.94$~dex) rather than as a calibrated
-$95\%$ claim. The width is the finding, not a nuisance: cross-source error
+driven by a handful of large unseen families, which is why we quote it as an
+order-of-magnitude statement ($0.06$--$0.94$~dex): the percentile interval says
+how much the estimate moves when the family mix changes, not what coverage a
+new corpus would receive. The width is the finding, not a nuisance: cross-source error
 is strongly composition-dependent, so a single point estimate is not a stable
 property of ``structural surrogates'' but of \emph{this} benchmark and
 \emph{this} source pair. A corpus with more families resembling the source
@@ -495,10 +499,14 @@ On \texttt{raw22} the median MdAPE ranges from $85\%$
 (QASMBench$\to$QCircuitBench) to $496\%$ (MQT~Bench$\to$QASMBench), i.e.\ more
 than a factor of five across directions, and the direction matters as much as
 the corpus: MQT$\to$QASMBench costs $496$--$514\%$ while the reverse,
-QASMBench$\to$MQT, costs $91$--$92\%$. Both ends are large errors, so the
-qualitative claim survives---no \texttt{raw22} cell transfers---but
-\emph{which} pair is worst is a property of that pair, not of
-``cross-source'' in general.
+QASMBench$\to$MQT, costs $91$--$92\%$. Both ends are large errors, and the failure is universal at the cell level
+we measured: taken as a transfer criterion, ``MdAPE below $50\%$ on the median
+back-end'', not one of the fifteen \texttt{raw22} source-pair/back-end cells
+qualifies---the best is $77\%$ (MQT$\to$QCB, HGB) and the worst is
+$66{,}491\%$ (ridge on the same direction), and no cell is below $50\%$. So the
+synthesis-free tier transfers in no cell we measured, on this corpus, by that
+criterion; what the range changes is \emph{which} pair is worst, which is a
+property of that pair rather than of ``cross-source'' in general.
 
 On \texttt{full28} the picture is directional too, and it is not uniformly
 better. The post-decomposition descriptors lower the median error in four of
@@ -515,9 +523,12 @@ QASMBench's $T$-count scale sits close enough to QCircuitBench's that the six
 decomposition descriptors add little over raw structure. That is a narrower
 claim than ``\texttt{full28} transfers'', and it is the one the data support.
 Because QASMBench was built independently of both existing corpora, it remains
-an external check on the tier separation itself: in no configuration of
-\texttt{raw22} does the surrogate reach the accuracy that any
-\texttt{full28} configuration reaches on the same direction.
+an external check on the tier separation itself: apart from
+QASMBench$\to$QCircuitBench, no \texttt{raw22} configuration reaches the
+accuracy of any \texttt{full28} configuration on the same direction, and on
+that one pair they overlap: $83$--$85\%$ on \texttt{raw22} against
+$82$--$93\%$ on \texttt{full28} across the two tree back-ends, with the same
+$66{,}491\%$ ridge failure in both tiers.
 
 \input{tables/tab-v2-thirdsrc}
 
@@ -867,8 +878,11 @@ $0.9$--$2.8\,\mu$s over the 168,372-row test set) makes the break-even
 depend on how the training cost is amortised. If each new program is retrained
 ($N=1$), the break-even workload against A\_full rises to $K=2$ (ridge),
 $9$ (XGBoost), $17$ (RF, MLP) and $19$ (HGB), and no tree model breaks even
-against B\_reuse within $K\le150$. If training is amortised over $N=10$
-programs, tree-model break-even drops to $K=2$; only at $N\ge100$ does it
+against B\_reuse within $K\le150$. These integers are the synthesis-free
+convention of \cref{tab:v2-breakeven-band}: inference charged per row and
+training taken at the EXP-01 batch median. If training is amortised over $N=10$
+programs, tree-model break-even drops to $K=2$--$3$ under that same
+convention; only at $N\ge100$ does it
 return to $K=1$ against both baselines. The proxy $K=1$ headline therefore
 holds under the assumption that model training is shared across a large batch
 of programs; it does not hold for per-program retraining.
@@ -893,8 +907,13 @@ EXP-01 batch medians or from the 10th/50th/90th percentile of ten fit repeats.
 \Cref{tab:v2-breakeven-band} enumerates the four combinations. The ordering of
 back-ends is stable across all of them---ridge first, XGBoost second, the tree
 ensembles last---but the threshold is not: at $N\!=\!1$ against A\_full the two tree
-ensembles break even anywhere in $K=16$--$24$ rather than at the fixed
-$K=17$--$19$ quoted above, and at $N\!=\!10$ in $K=2$--$4$.\footnote{The band is a lower
+ensembles break even anywhere in $K\!=\!16$--$22$ on the synthesis-free
+pipeline (the convention the integers above use) and in $K\!=\!17$--$24$ on
+the decomposition-informed one, with XGBoost at $K\!=\!8$--$10$ and
+$K\!=\!9$--$11$ and ridge at $K\!=\!2$ and $K\!=\!3$ respectively.
+At $N\!=\!10$ amortisation the trees fall to $K\!=\!2$--$3$ and
+$K\!=\!3$--$4$ respectively, and only ridge reaches $K\!=\!1$, only on the
+synthesis-free pipeline.\footnote{The band is a lower
 bound on the true spread: pipeline stage costs are held at their EXP-04
 medians, and those were measured in a different timing run from the model
 costs.} We therefore report these thresholds as a \emph{modelled} break-even
@@ -1201,8 +1220,9 @@ against full FTRE. It is not dependable for transferring accuracy
 between corpora, where the honest error is $0.554$~dex and the family-level
 upper bound approaches one dex. Its computational case is also conditional in
 two ways we had to measure to see: it requires training cost to be amortised
-over many programs ($K\!=\!1$ only at $N\!\ge\!100$; $K\!=\!17$--$19$ per
-program), and it is bounded by decomposition reuse, which pays for synthesis
+over many programs ($K\!=\!1$ only at $N\!\ge\!100$; on the synthesis-free
+convention, $K\!=\!16$--$22$ for the trees when each program is retrained),
+and it is bounded by decomposition reuse, which pays for synthesis
 once and then serves configurations more cheaply than the
 decomposition-aware surrogate can within $K\le150$. The niche is therefore
 narrower than an accuracy table suggests, and it is defined by cost structure
@@ -1343,9 +1363,10 @@ repair of the boundary.
 Computational applicability is conditional in a way that an accuracy table
 does not reveal. A synthesis-free surrogate pays off when training is amortised
 across many programs or the configuration space is large: per-program
-retraining leaves tree models at $K\!=\!17$--$19$ against full FTRE, ten
-programs bring that to $K\!=\!2$, and $K\!=\!1$ returns only at
-$\ge\!100$; decomposition reuse remains the boundary that the
+retraining leaves tree models at $K\!=\!16$--$22$ against full FTRE on the
+synthesis-free pipeline ($17$--$24$ when the pipeline still decomposes), ten
+programs bring the synthesis-free figure to $K\!=\!2$--$3$, and
+$K\!=\!1$ returns only at $\ge\!100$; decomposition reuse remains the boundary that the
 decomposition-aware surrogate does not cross. The surrogate's defensible role
 is to rank and screen configurations before a real estimator is invoked.
 

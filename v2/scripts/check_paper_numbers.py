@@ -160,19 +160,91 @@ def main() -> int:
 
         env9b = (V2RES / "EXP09b_break_even_band_v2_20261201"
                  / "break_even_envelope.csv")
-        if env9b.exists():
-            e9 = pd.read_csv(env9b)
-            tree = e9[(e9.baseline == "A_full") & (e9.amortisation_N == 1)
-                      & (e9.model.isin(["rf", "hgb"]))
-                      & (e9.surrogate == "C_surrogate_full")]
-            lo = tree.K_min.min()
-            hi = tree.K_max.max()
-            if (lo, hi) != (17, 24):
-                problems.append(f"EXP-09b band changed: {lo}--{hi}, text says 16--24")
-            if "$K\\!=\\!16$" not in tex and "16$ and $K\\!=\\!24" not in tex:
-                problems.append("EXP-09b band not quoted as 16--24 in text")
-        else:
+        if not env9b.exists():
             problems.append("EXP-09b envelope missing")
+        else:
+            e9 = pd.read_csv(env9b)
+
+            def band(models, surrogate, n, baseline="A_full"):
+                """Envelope for one pipeline, as (lo, hi); None if never."""
+                g = e9[(e9.baseline == baseline) & (e9.amortisation_N == n)
+                       & (e9.model.isin(models)) & (e9.surrogate == surrogate)]
+                if len(g) == 0:
+                    return "absent"
+                if bool(g.never_breaks_even_within_K.any()):
+                    return None
+                return int(g.K_min.min()), int(g.K_max.max())
+
+            trees = ["rf", "hgb"]
+            # Each interval is checked per pipeline. Quoting a single number
+            # for "the tree models" is how the raw and full pipelines got
+            # merged in an earlier draft, so the paper must state both.
+            bands = [
+                ("tree band, synthesis-free pipeline, N=1",
+                 band(trees, "C_surrogate_raw", 1)),
+                ("tree band, decomposition-informed pipeline, N=1",
+                 band(trees, "C_surrogate_full", 1)),
+                ("tree band, synthesis-free pipeline, N=10",
+                 band(trees, "C_surrogate_raw", 10)),
+                ("tree band, decomposition-informed pipeline, N=10",
+                 band(trees, "C_surrogate_full", 10)),
+                ("XGBoost band across both pipelines, N=1",
+                 band(["xgb"], "C_surrogate_raw", 1)),
+                ("XGBoost band, decomposition-informed, N=1",
+                 band(["xgb"], "C_surrogate_full", 1)),
+                ("ridge band, synthesis-free pipeline, N=1",
+                 band(["ridge"], "C_surrogate_raw", 1)),
+                ("ridge band, decomposition-informed pipeline, N=1",
+                 band(["ridge"], "C_surrogate_full", 1)),
+            ]
+            for label, b in bands:
+                if b == "absent":
+                    problems.append(f"EXP-09b: no row for {label}")
+                elif b is None:
+                    problems.append(f"EXP-09b: unexpected 'never' for {label}")
+                else:
+                    lo, hi = b
+                    quoted = f"$K\\!=\\!{lo}$--${hi}$"
+                    forms = {quoted}
+                    if lo == hi:
+                        forms.add(f"$K\\!=\\!{lo}$")
+                    if not any(f in tex for f in forms):
+                        problems.append(
+                            f"EXP-09b {label} is {lo}--{hi} in the frozen "
+                            f"envelope but {quoted} is not quoted in the text")
+            # The merged interval must not be presented as a tree-model claim.
+            for stale in ("$K\\!=\\!16$--$24$",
+                          "16$ and $K\\!=\\!24"):
+                if stale in tex:
+                    problems.append(
+                        f"EXP-09b: merged pipeline interval still in text ({stale})")
+
+            # The generated band table must agree cell by cell with the CSV.
+            tbl = V2 / "paper" / "tables" / "tab-v2-breakeven-band.tex"
+            if tbl.exists():
+                cols = {"raw22_N1": ("C_surrogate_raw", 1, "A_full"),
+                        "raw22_N10": ("C_surrogate_raw", 10, "A_full"),
+                        "full28_N1": ("C_surrogate_full", 1, "A_full"),
+                        "full28_N10": ("C_surrogate_full", 10, "A_full"),
+                        "vs_reuse_N1": ("C_surrogate_full", 1, "B_reuse")}
+                body = tbl.read_text().split("\\midrule")[1].split("\\bottomrule")[0]
+                for line in body.splitlines():
+                    cells = [c.strip() for c in line.split("&")]
+                    if len(cells) != 6 or not cells[0] or cells[0] == "\\":
+                        continue
+                    cells[-1] = cells[-1].rstrip("\\\\ ").strip()
+                    model = cells[0].replace("\\_", "_")
+                    for col, cell in zip(list(cols), cells[1:]):
+                        surro, n, base = cols[col]
+                        want = e9[(e9.model == model) & (e9.surrogate == surro)
+                                  & (e9.amortisation_N == n) & (e9.baseline == base)]
+                        if len(want) != 1:
+                            problems.append(f"EXP-09b table: no CSV row {model}/{col}")
+                            continue
+                        got = want.K_range.iloc[0]
+                        if cell.replace("\\_", "_") != got:
+                            problems.append(
+                                f"EXP-09b table {model}/{col}: {cell} but CSV {got}")
 
         # Generated tables must exist, be non-empty, and actually be included.
         for name in ("tab-v2-family", "tab-v2-thirdsrc", "tab-v2-breakeven-band"):
@@ -196,6 +268,37 @@ def main() -> int:
             refs |= {r.strip() for r in grp.split(",") if r.strip()}
         for r in sorted(refs - labels):
             problems.append(f"\\ref{{{r}}} has no matching \\label")
+
+    # Optional: if the PDF can be read, confirm it is the compile of *this*
+    # source rather than a stale copy. The manuscript changed under the PDF
+    # twice in this project's history, so the check is anchored on sentences
+    # that were edited most recently and on strings that must be gone.
+    pdf = V2 / "paper" / "manuscript.pdf"
+    if pdf.exists():
+        try:
+            from pypdf import PdfReader  # noqa: WPS433
+        except ImportError:
+            print("note: pypdf not installed, PDF/source freshness not checked")
+        else:
+            import re as _re
+            flat = _re.sub(r"\s+", " ",
+                           "\n".join(pg.extract_text() or ""
+                                     for pg in PdfReader(str(pdf)).pages)).lower()
+            present = ["17\u201324 when it still runs the decomposition",
+                       "ten-program amortisation at",
+                       "not what coverage a new corpus would receive",
+                       "no cell is below 50%",
+                       "an order of magnitude lower and ridge lower still"]
+            absent = ["calibrated 95%", "cell transfers",
+                      "between k =16 and k =24", "16\u201324 rather than"]
+            for frag in present:
+                if frag.lower() not in flat:
+                    problems.append(
+                        f"PDF is stale: edited sentence absent ({frag[:48]}...)")
+            for frag in absent:
+                if frag.lower() in flat:
+                    problems.append(
+                        f"PDF still carries a retracted claim ({frag})")
 
     if problems:
         print("FAIL:")

@@ -902,9 +902,14 @@ def generate_tables(results: dict) -> list[Path]:
             "defensible timing conventions (EXP-01 batch medians vs EXP-09 "
             "repeat-timing percentiles, times per-row vs per-call inference); "
             "pipeline stage costs are held at their EXP-04 medians, so the band "
-            "is a lower bound on the true spread. Columns give the workload $K$ "
-            "at which the surrogate beats full FTRE at $N=1$ and $N=10$ training "
-            "amortisation, and whether it ever beats decomposition reuse.",
+            "is a lower bound on the true spread. Columns are per pipeline: "
+            "\\texttt{raw22} is the synthesis-free surrogate "
+            "(\\texttt{C\\_surrogate\\_raw}), \\texttt{full28} the one whose "
+            "pipeline still runs the decomposition "
+            "(\\texttt{C\\_surrogate\\_full}); each gives the workload $K$ at "
+            "which the surrogate beats full FTRE at $N=1$ and $N=10$ training "
+            "amortisation, and the last column asks whether it ever beats "
+            "decomposition reuse.",
             "tab:v2-breakeven-band", small=True))
         written.append(p)
 
