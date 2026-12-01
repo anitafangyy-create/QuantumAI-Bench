@@ -10,15 +10,17 @@ every label is accompanied by the invariants used to check it.
 
 ## Two versions, one repository
 
-| | V1 (`scripts/`, `results/evaluation/`, `paper/`) | V2 (`v2/`, current submission) |
+| | V1 (`scripts/`, `results/evaluation/`) | V2 (`v2/`, current submission) |
 | --- | --- | --- |
 | Status | superseded, kept for provenance | **active**: this is what the manuscript reports |
 | Metric | "MdAPE" that was actually a median log-ratio | MdAPE / MdALE / MdALE$_\text{clip}$ with a unified denominator |
 | Cross-source T-count | 28.31% / 24.19% (log-ratio, mislabelled) | **raw22: 0.554 dex (≈3.6×)**; full28: 74.2% / 42.7% |
 | Feature tiers | pooled | `raw22` (synthesis-free) and `full28` (post-decomposition) reported apart |
 
-`paper/` holds the V1 draft and is kept only so that the published V1 numbers remain traceable.
-The current submission draft is `v2/paper/manuscript.tex` (18 pages), compiled from
+The V1 draft is deliberately **not** in this repository: its headline metric was mislabelled, and a
+public code release should not ship a manuscript that a reader could cite for the wrong number. V1 code
+and aggregate results stay, so every V1 figure remains traceable.
+The only draft tracked here is `v2/paper/manuscript.tex` (18 pages), compiled from
 `v2/paper/main_results.yaml`, which is itself generated from `v2/results/*/`.
 
 ```bash
@@ -51,13 +53,12 @@ v2/                 V2 pipeline and the current submission
   configs/          frozen YAML configs (family-isolation ratios, conformal settings, timing grid)
   tests/            34 guard tests: tier definitions, split hygiene, manifest traceability
   results/          one directory per experiment: metrics, config, command, environment, SHA256SUMS
-  paper/            manuscript.tex, references.bib, tables/, figures/, main_results.yaml
+  paper/            manuscript.tex, references.bib, tables/, figures/, main_results.yaml (only draft in repo)
 docs/               dataset card, stage report, Chinese README, migration notes, cross-check report
 results/
   evaluation/       V1 aggregate metrics, statistical tests, ablations, distribution audits (CSV/JSON)
   figures/          figure 0 (four-protocol overview, vector PDF) + figures 1-7 as plotted in the paper
 reproducibility/    SHA-256 manifest, dataset version record, environment freeze
-paper/              V1 LaTeX draft (superseded; kept for provenance)
 requirements.txt    pinned environment (Python 3.12)
 ```
 

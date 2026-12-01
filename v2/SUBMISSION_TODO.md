@@ -1,7 +1,7 @@
 # TQC V2.0 — Submission TODO (author-supplied items)
 
 Target venue: **ACM Transactions on Quantum Computing (ACM TQC)** — a journal
-(single-blind; author names listed). The manuscript (`paper/manuscript.tex`) is
+(single-blind; author names listed). The manuscript (`v2/paper/manuscript.tex`) is
 now in the **acmart** class (`\documentclass[acmsmall]{acmart}`,
 `\acmJournal{TQC}`, ACM-Reference-Format bibliography). Free OA applies if the
 corresponding author's institution (HKUST / HKUST-GZ) is in **ACM Open** — verify
@@ -48,7 +48,7 @@ Scopus Q1, 中科院 3 区 (大类) / 4 区 (小类). Indexed ESCI + Scopus (not
       table and figure from scratch.
 
 ## 5. Pre-submission checklist
-- [x] All numbers traced to `paper/main_results.yaml`; `V2_REPORTING.json`
+- [x] All numbers traced to `v2/paper/main_results.yaml`; `V2_REPORTING.json`
       `validation_problems` == empty (verified on GPU run).
 - [ ] Figures regenerated from frozen results.
 - [ ] `full28` vs `raw22` tier always distinguished.

@@ -29,10 +29,9 @@ docs/manuscript/
 *.fdb_latexmk
 *.fls
 *.synctex.gz
-!paper/
-!paper/*.tex
-!paper/*.bib
-!paper/*.pdf
+# The V1 draft is not shipped: its headline metric was mislabelled. Only the
+# V2 draft under v2/paper/ is tracked.
+paper/
 !results/figures/fig0_protocol_overview.pdf
 !v2/paper/
 !v2/paper/*.tex
