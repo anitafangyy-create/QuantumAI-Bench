@@ -922,8 +922,10 @@ def collect_figures() -> list[Path]:
         if not d.is_dir() or not d.name.startswith("EXP"):
             continue
         for p in sorted(d.glob("*.png")):
-            suffix = "_gpu_" if "_gpu_" in d.name else ""
-            q = outdir / f"{d.name.split('_')[0]}{suffix}{p.name}"
+            prefix = d.name.split("_")[0]
+            if "_gpu_" in d.name:
+                prefix += "_gpu"
+            q = outdir / f"{prefix}_{p.name}"
             shutil.copy2(p, q)
             out.append(q)
     return out
