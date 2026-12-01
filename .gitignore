@@ -12,12 +12,38 @@ processed_data/
 logs/
 *.log
 
-# Manuscript and paper material — kept outside this repository by design
+# Manuscript and paper material — the camera-ready submission copy is kept
+# outside this repository by design. The LaTeX sources of both drafts are
+# versioned so that a clone can compile them and verify every entry of
+# reproducibility/MANIFEST.sha256; build byproducts are not.
 docs/manuscript/
 *.docx
 *.pdf
 *.tex
 *.bib
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+!paper/
+!paper/*.tex
+!paper/*.bib
+!paper/*.pdf
+!results/figures/fig0_protocol_overview.pdf
+!v2/paper/
+!v2/paper/*.tex
+!v2/paper/*.bib
+!v2/paper/*.pdf
+!v2/paper/*.yaml
+!v2/paper/tables/
+!v2/paper/tables/*.tex
+!v2/paper/figures/
+!v2/paper/figures/*.png
+!v2/paper/figures/*.pdf
 
 # Heavy per-record artefacts (regenerable; aggregate metrics are kept)
 results/evaluation/per_row_errors.csv
@@ -44,3 +70,20 @@ __pycache__/
 # P1 shard intermediates (regenerate with scripts/p1_repeated_runs.py)
 results/evaluation/_rr_part_*.csv
 results/evaluation/_rr_circ_*.npz
+
+# V2 prediction-level artefacts (regenerable from run_all.py; aggregate
+# metrics, configs, manifests and SHA256SUMS are kept under v2/results/)
+v2/results/**/predictions*.csv
+v2/results/**/predictions*.parquet
+v2/results/**/*predictions*.parquet
+v2/results/**/grid_refit_predictions.csv
+v2/results/**/sensitivity_predictions.csv
+v2/results/**/sensitivity_labels.parquet
+v2/results/**/supplement_predictions.parquet
+v2/results/**/topk_regret_circuit.csv
+v2/results/**/cross_source_predictions_head.csv
+v2/results/**/distance_matrix*.npz
+v2/**/*.pyc
+
+# Private working notes (assistant session memory, never published)
+.workbuddy/
