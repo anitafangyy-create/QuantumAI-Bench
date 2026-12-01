@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-09T16:49:09+00:00",
+  "generated_utc": "2026-11-10T05:48:03+00:00",
   "circuits": 7502,
   "logical_records": 22506,
   "physical_records": 202554,
@@ -19,5 +19,5 @@
     0.001
   ],
   "configs_per_circuit": 27.0,
-  "n_files_hashed": 107
+  "n_files_hashed": 101
 }

@@ -3,12 +3,27 @@
 **A three-layer benchmark and cross-distribution study for fault-tolerant quantum resource estimation.**
 
 This repository contains the code, label pipelines, audit scripts and aggregate results behind the study
-*"How Far Can Circuit Structure Predict Fault-Tolerant Quantum Resources?"*. It is deliberately
-data-first: every number in the paper can be regenerated from the scripts here, and every label is
-accompanied by the invariants used to check it.
+*"Structural Surrogates for Fault-Tolerant Resource Estimation: Generalization Boundaries,
+Representation Adaptation, and Computational Applicability"*.
+It is deliberately data-first: every number in the paper can be regenerated from the scripts here, and
+every label is accompanied by the invariants used to check it.
 
-The manuscript itself is **not** part of this repository; it is maintained separately so that a code
-release never carries a draft paper.
+## Two versions, one repository
+
+| | V1 (`scripts/`, `results/evaluation/`, `paper/`) | V2 (`v2/`, current submission) |
+| --- | --- | --- |
+| Status | superseded, kept for provenance | **active**: this is what the manuscript reports |
+| Metric | "MdAPE" that was actually a median log-ratio | MdAPE / MdALE / MdALE$_\text{clip}$ with a unified denominator |
+| Cross-source T-count | 28.31% / 24.19% (log-ratio, mislabelled) | **raw22: 0.554 dex (≈3.6×)**; full28: 74.2% / 42.7% |
+| Feature tiers | pooled | `raw22` (synthesis-free) and `full28` (post-decomposition) reported apart |
+
+`paper/` holds the V1 draft and is kept only so that the published V1 numbers remain traceable.
+The current submission draft is `v2/paper/manuscript.tex` (18 pages), compiled from
+`v2/paper/main_results.yaml`, which is itself generated from `v2/results/*/`.
+
+```bash
+cd v2/paper && pdflatex manuscript && bibtex manuscript && pdflatex manuscript && pdflatex manuscript
+```
 
 ---
 
@@ -20,7 +35,7 @@ release never carries a draft paper.
 | Logical resources | T-count, T-depth, logical qubits from Clifford+T synthesis at three precisions | 22,506 records |
 | Physical resources | Surface-code proxy over a 3 × 3 × 3 grid (epsilon, p, budget) | 202,554 records, all feasible |
 
-Two public corpora are combined: **MQT Bench** (1,246 circuits, training side, plus 397 same-family
+Two public corpora are combined: **MQT Bench** (1,266 circuits on the training side, including 417 same-family
 random-circuit instances at new seeds) and **QCircuitBench** (6,236 circuits, test-only cross-source
 corpus). Labeling coverage is 98.0%; the 74 circuits with mid-circuit measurement and classical feedback
 are excluded by definition because their T-count has no single value.
@@ -28,16 +43,28 @@ are excluded by definition because their T-count has no single value.
 ## Repository layout
 
 ```
-scripts/            pipeline: acquisition, labeling, features, models, audits, figures
+scripts/            V1 pipeline: acquisition, labeling, features, models, audits, figures
+v2/                 V2 pipeline and the current submission
+  src/              metrics, models, reporting (ledger generator), feature definitions
+  experiments/      EXP00-EXP15, one self-contained script per experiment
+  scripts/          dataset builders (incl. the third-corpus bypass builder)
+  configs/          frozen YAML configs (family-isolation ratios, conformal settings, timing grid)
+  tests/            34 guard tests: tier definitions, split hygiene, manifest traceability
+  results/          one directory per experiment: metrics, config, command, environment, SHA256SUMS
+  paper/            manuscript.tex, references.bib, tables/, figures/, main_results.yaml
 docs/               dataset card, stage report, Chinese README, migration notes, cross-check report
 results/
-  evaluation/       aggregate metrics, statistical tests, ablations, distribution audits (CSV/JSON)
-  figures/          figures 1-7 exactly as plotted in the paper
+  evaluation/       V1 aggregate metrics, statistical tests, ablations, distribution audits (CSV/JSON)
+  figures/          figure 0 (four-protocol overview, vector PDF) + figures 1-7 as plotted in the paper
 reproducibility/    SHA-256 manifest, dataset version record, environment freeze
+paper/              V1 LaTeX draft (superseded; kept for provenance)
 requirements.txt    pinned environment (Python 3.12)
 ```
 
 Raw circuits (1.9 GB) and derived parquet tables (186 MB) are **not** committed — see *Data* below.
+V2 prediction-level artefacts (`predictions*.csv|parquet`, per-circuit top-$K$ dumps) are also ignored:
+they are 759 MB of regenerable output, while the aggregate metrics, configs, manifests and
+`SHA256SUMS` that back every table are committed (22 MB total).
 
 ## Install
 
@@ -77,52 +104,85 @@ The full path runs the four protocols (grouped, leave-one-algorithm-out, size ex
 over three model families, the two targeted-removal ablations, the feature-tier ablation, the zero-target
 audit, the distribution-shift audit, the statistical tests and the figures.
 
-## Headline numbers
+## Headline numbers (V2, logical T-count)
 
-Median relative error (MdAPE%) on T-count, random forest / gradient-boosted trees:
+Two feature tiers, never pooled. `raw22` is 22 descriptors computed **before** Clifford+$T$
+decomposition and is the only tier that supports a synthesis-free claim; `full28` adds six
+post-decomposition descriptors that already encode much of the label.
 
-| Protocol | Training → test | RF | GBDT |
+| Protocol | Tier | RF | HGB |
 | --- | --- | --- | --- |
-| Grouped (Protocol A) | circuit-level 70/30 split | 0.01 | 0.19 |
-| Leave-one-algorithm-out (B) | 28 families held out | 0.79 | 0.86 |
-| Size extrapolation (C) | train ≤ 16 qubits, test > 16 | 2.68 | 3.10 |
-| Cross-source (D) | MQT Bench → QCircuitBench | 28.31 | 24.19 |
+| Grouped, circuit-level 70/30 | full28 | 0.02% | 0.41% |
+| Leave-one-algorithm-out, 32 folds | full28 | 1.83% | 1.98% |
+| Scale extrapolation, ≤16 → >16 qubits | full28 | 6.22% | — |
+| **Cross-source, MQT Bench → QCircuitBench** | **raw22** | **0.554 dex (unified, ≈3.6×)** | |
+| Cross-source, MQT Bench → QCircuitBench | full28 | 74.20% (0.283 dex) | 42.70% (0.242 dex) |
+| Third corpus QASMBench, MQT → QASMBench | raw22 | 496–514% | |
+| Third corpus QASMBench, MQT → QASMBench | full28 | 5.2–6.4% | |
 
 Three findings are worth reading before using these numbers:
 
-1. **In-distribution accuracy is interpolation, not generalization.** With only synthesis-free
-   descriptors the grouped forest already reports a sub-0.01% median error, because near-duplicate
-   structural vectors occur on both sides of the split.
-2. **The cross-source gain is carried by decomposition-derived features.** Removing the six
-   post-decomposition descriptors raises cross-source T-count error from 28.3% to 108.9% (RF) and from
-   24.2% to 72.6% (GBDT). Those descriptors cost about 0.6 CPU-second per circuit and precision, i.e. as
-   much as the labels they help predict. The surrogate therefore saves repeated configuration inference,
-   not decomposition — against the analytic proxy used here it has no wall-clock advantage.
-3. **The main transfer obstacle is a convention, not a learning problem.** The two corpora disagree on
-   whether rotations arrive pre-decomposed (median rz-gate count 0 vs 1,024, KS = 0.86) and share no
-   algorithm labels. Basis canonicalization is the cheapest next experiment.
+1. **Synthesis-free transfer is weak, and the honest error bar is a family-level one.** The zero-shot
+   cross-source boundary on `raw22` is 0.554 dex, but the family-cluster bootstrap spans
+   0.057–0.937 dex (RF): cross-source error depends on which algorithm families the new corpus contains.
+   An independent third corpus reproduces the failure (`raw22` MdAPE 496–514%), so this is a property of
+   the descriptor set, not of one unlucky source pair.
+2. **The apparent skill of `full28` is decomposition-derived.** Adding the six post-decomposition
+   descriptors cuts cross-source error to 74.2%/42.7% and to 5.2–6.4% on the third corpus, but those
+   descriptors are outputs of the pass being predicted. A scale-controlled nested ablation (EXP-12) shows
+   that once qubits, gate count and depth are controlled, interaction-graph descriptors add no
+   cross-source gain to any non-linear back-end (RF 0.422→0.478, HGB 0.486→0.555).
+3. **Circuit-level disjointness does not guarantee family-level generalization.** Circuit-disjoint
+   few-shot calibration reaches 10⁻² dex; with calibration and test families disjoint the same procedure
+   returns to 0.64–0.74 dex (RF) and 0.68–0.72 dex (HGB), i.e. no better than zero shot. Any few-shot
+   result on quantum-resource data must report its family overlap.
+
+## V2 quickstart
+
+```bash
+PYTHONPATH=v2 .venv/bin/python -m src.reporting        # regenerate main_results.yaml + paper tables
+.venv/bin/python v2/scripts/check_paper_numbers.py     # every headline number must trace to a frozen result
+.venv/bin/python -m pytest v2/tests                    # 34 guard tests
+PYTHONPATH=v2 .venv/bin/python v2/run_all.py --stage all   # full re-run (hours; needs the ignored data)
+```
+
+Each `v2/results/EXP*/` directory carries `metrics.json`, `config.yaml`, `command.txt`, `environment.txt`,
+`input_manifest.json` and `SHA256SUMS`, so a single experiment can be re-run and hash-checked on its own.
 
 Zeros are handled explicitly: targets are modeled as `log1p`, relative errors are only computed against
-positive references, and the zero-T-count class is scored separately (F1 = 1.000 in-distribution, 0.987
-cross-source for GBDT, against 0.034 for ridge).
+positive references, and the zero-T-count class is scored separately (V1 figures: F1 = 1.000
+in-distribution, 0.987 cross-source for GBDT, against 0.034 for ridge). V2 replaces vanilla MdALE with
+MdALE$_\text{clip}$ so that two models with different zero-prediction rates are scored on the same rows,
+and reports the factor-of-10 failure rate $F_{10}$ and underestimation rate $U_{10}$ alongside it.
 
 ## Scope and limitations
+
+The bullets below describe the V1 pipeline; V2 scope is stated in the manuscript's *Threats to validity*
+and in `docs/DATASET_CARD.md`.
 
 - Training is single-source (MQT Bench); QCircuitBench is never used for fitting.
 - The physical layer is an analytic surface-code proxy with stated calibration constants
   (`A = 0.03`, `p_th = 1e-2`, 15-patch factories, 1 µs cycle). It is not a layout-aware compiler and its
   absolute numbers should not be compared with a full-stack estimator without re-deriving the assumptions.
-- Protocol A is repeated over five seeds; B–D use deterministic splits. No seed-stability claim is made
-  for B–D.
+- Protocol A is repeated over five seeds; B–D use deterministic splits. Stability for B–D is
+  reported separately as five 80%-subsample repeats (results/evaluation/repeated_runs_summary.json),
+  a different estimand from the headline single-split numbers.
 - The boosted backend is scikit-learn's histogram GBDT rather than native XGBoost (no libomp on the
   development machine); backend identity is recorded per run and never mixed.
 - Adaptive circuits whose cost depends on measurement outcomes are out of scope by construction.
+
+V2 additions on the same corpus: family-isolation splitting over 20 seeds, a scale-controlled nested
+ablation, group-conformal intervals with reported widths, measured fit-time break-even, top-$K$ selection
+regret, and a third source (QASMBench, 73 circuits / 50 families) written to a separate table set so the
+frozen V2 tables stay byte-identical.
 
 ## Reproducibility record
 
 `reproducibility/MANIFEST.sha256` hashes the label tables, aggregate metrics, figures and scripts;
 `DATASET_VERSION.json` records the dataset composition and the configuration grid; `ENVIRONMENT.txt`
 records the exact library versions. Regenerate all three with `scripts/build_repro_manifest.py`.
+Runtime timings (`*_timing.csv`) and `_`-prefixed intermediate shards are excluded from the manifest,
+so that a rerun with identical numbers produces an identical manifest.
 
 ## Documentation
 

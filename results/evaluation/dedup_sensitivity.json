@@ -1,0 +1,87 @@
+{
+  "design": {
+    "target": "logical_t_count",
+    "models": [
+      "rf",
+      "xgb"
+    ],
+    "seeds": [
+      42,
+      123,
+      2026,
+      2027,
+      2028
+    ],
+    "test_size": 0.3,
+    "features": 31,
+    "source": "MQT Bench only (QCircuitBench excluded from protocols A-C)",
+    "variants": [
+      "as_released",
+      "hash_grouped",
+      "one_per_hash"
+    ]
+  },
+  "corpus": {
+    "circuits": 1266,
+    "rows": 34182,
+    "duplicate_hash_groups": 19,
+    "circuits_in_duplicate_groups": 399,
+    "circuits_after_one_per_hash": 886
+  },
+  "aggregated": [
+    {
+      "variant": "as_released",
+      "model": "rf",
+      "mdape_mean_pct": 0.009445,
+      "mdape_std_pct": 0.004609,
+      "r2_log_mean": 0.998964,
+      "n_test_circuits": 380.0,
+      "n_test_with_train_hash": 116.4
+    },
+    {
+      "variant": "as_released",
+      "model": "xgb",
+      "mdape_mean_pct": 0.18701,
+      "mdape_std_pct": 0.03613,
+      "r2_log_mean": 0.998179,
+      "n_test_circuits": 380.0,
+      "n_test_with_train_hash": 116.4
+    },
+    {
+      "variant": "hash_grouped",
+      "model": "rf",
+      "mdape_mean_pct": 0.044762,
+      "mdape_std_pct": 0.054942,
+      "r2_log_mean": 0.997773,
+      "n_test_circuits": 362.0,
+      "n_test_with_train_hash": 0.0
+    },
+    {
+      "variant": "hash_grouped",
+      "model": "xgb",
+      "mdape_mean_pct": 0.306018,
+      "mdape_std_pct": 0.045153,
+      "r2_log_mean": 0.998988,
+      "n_test_circuits": 362.0,
+      "n_test_with_train_hash": 0.0
+    },
+    {
+      "variant": "one_per_hash",
+      "model": "rf",
+      "mdape_mean_pct": 0.228247,
+      "mdape_std_pct": 0.043211,
+      "r2_log_mean": 0.999317,
+      "n_test_circuits": 266.0,
+      "n_test_with_train_hash": 0.0
+    },
+    {
+      "variant": "one_per_hash",
+      "model": "xgb",
+      "mdape_mean_pct": 0.398057,
+      "mdape_std_pct": 0.029768,
+      "r2_log_mean": 0.99889,
+      "n_test_circuits": 266.0,
+      "n_test_with_train_hash": 0.0
+    }
+  ]
+}

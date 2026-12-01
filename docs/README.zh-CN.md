@@ -10,7 +10,7 @@ AI-driven Fault-Tolerant Quantum Resource Estimation —— 一个可复现的�
 > → 物理/QEC 标签 **202,554** 行（27 个配置）。标签自检 4 项全通过（ε 单调性 0/7502 违例），
 > 物理不变式检查：T-count 对 log2(1/ε) 的每角斜率中位 **3.03**（理论 3log2），
 > 并有 **1,500 组独立合成器对账**（pyLIQTR/pygridsynth，ε 合规 0 越界）。
-> 其中 MQT Bench **1,246** 条用于训练（INDEP 787 / ALG 459，含 randomcircuit 同族实例 397 条），QCircuitBench **6,236** 条只作跨源测试集；
+> 其中 MQT Bench **1,266** 条用于训练（INDEP 807 / ALG 459，含 randomcircuit 同族实例 417 条），QCircuitBench **6,236** 条只作跨源测试集；
 > 未标注 152 条 = 61 条 ALG `n>20` 设计内跳过 + 74 条"中间测量 + `c_if` 经典反馈"概念上不可标注 + 17 条大 n 超时。
 >
 > 详细文档：[`docs/DATASET_CARD.md`](docs/DATASET_CARD.md)（数据口径与来源）、
@@ -121,7 +121,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 规模外推（训练 ≤16 比特 → 测试 >16 比特）：`logical_t_count` 上 rf 0.996（MdAPE 2.68%）、gbdt 0.996（3.10%），
 ridge 为 −2.705（83.9%，38% 样本偏离超 10 倍）。
 
-跨源外推（MQT Bench **1,246** 条训练 → QCircuitBench 6,236 条测试，后者从未进入训练）：
+跨源外推（MQT Bench **1,266** 条训练 → QCircuitBench 6,236 条测试，后者从未进入训练）：
 
 | target | ridge | rf | gbdt |
 |---|---|---|---|
@@ -131,12 +131,12 @@ ridge 为 −2.705（83.9%，38% 样本偏离超 10 倍）。
 结论：树模型在留一算法、规模外推与跨源外推上都可迁移，线性模型在 log 空间无界外推会崩溃；
 `logical_qubits` 在设计上是 `num_qubits` 的恒等量，训练时已屏蔽 `num_qubits`，其规模/跨源外推 R² 为负属预期。
 
-⚠️ **跨源 T-count 对训练集规模高度敏感，且"剔除样本"这条路已被实验否证**。三档训练规模（702 / 881 / 1,246 条）
+⚠️ **跨源 T-count 对训练集规模高度敏感，且"剔除样本"这条路已被实验否证**。三档训练规模（702 / 881 / 1,266 条）
 给出完全不同的跨源结论（11.3% / 25.0% / 28.3%，最优模型也从 RF 翻到 GBDT）。本轮做了两个定向剔除消融：
 
 | 配置（7,502 基座） | 训练侧处理 | RF | GBDT |
 |---|---|---|---|
-| v8 主表 | 无（1,246 条） | 28.31 | 24.19 |
+| v8 主表 | 无（1,266 条） | 28.31 | 24.19 |
 | v8nc | 剔 1,068 条全 Clifford | 26.59 | 26.56 |
 | v8ndyn | 剔动态四族 | 25.34 | 16.77 |
 
@@ -162,14 +162,14 @@ grouped T-count rf 1.20 / grouped physical rf 1.21 / 跨源 T-count **rf 1.30（
 
 同源的 RF/GBDT 差异虽显著但量级极小（0.5%），论文里应表述为"同一量级、RF 略稳"。
 
-种子方差（`scripts/seed_variance.py`）：**只有 grouped 有 5 个种子**，loso/scale/crosssrc 是确定性划分。
+种子方差（`scripts/seed_variance.py`）：**只有 grouped 有 5 个种子**，loso/scale/crosssrc 是确定性划分；但协议 B–D 另有 **5 组 80% 训练子集重抽样**（`scripts/p1_repeated_runs.py` → `repeated_runs_summary.json`）：跨源 T-count RF 22.01±7.47% / GBDT 17.83±6.90%，属不同估计量，勿与主表 28.31 / 24.19 混报。
 grouped 上树模型的 MdAPE 种子相对标准差 2–21%（物理比特 ±0.14 / ±0.05 pct、runtime ±0.05 / ±0.36 pct）；
 T-count 的 RF 相对标准差达 48.8%，但它绝对值只有 0.0094%（绝对波动 ±0.0046 pct）——分母已落到仪器精度量级，
 **报 grouped 指标必须同时给绝对值与标准差**。误差比例与 95% CI 见图 7。
 
 ## 6. 已知限制
 
-- 训练集仍是**单源**：MQT Bench **1,246** 条。跨源测试集 6,236 条（QCircuitBench，协议 D）已不是瓶颈，
+- 训练集仍是**单源**：MQT Bench **1,266** 条。跨源测试集 6,236 条（QCircuitBench，协议 D）已不是瓶颈，
   训练侧的**多样性**才是；QASMBench 的 codeload tarball 在本网络三次截断，QDataSet 14 TB 未下载
 - 动态控制流线路（`dynamic_qft`/`ghz_dynamic`/`ae`/`iqpe`）无法导出 OpenQASM2，已改用 **QPY 精确序列化**补采
   （`scripts/acquire_dynamic.py`，168/168 比特数校验一致），加载统一走 `scripts/circuit_io.py`
@@ -177,11 +177,11 @@ T-count 的 RF 相对标准差达 48.8%，但它绝对值只有 0.0094%（绝对
   已从数据集排除并在 `logs/label_timeouts.csv` 留档；**不要再用"放宽 timeout"重试**
 - MQT Bench 的 ALG 层 n>20 仍在 `ALG_LABEL_MAX_SIZE=20` 处截断（61 条），另有 17 条大 n INDEP 线路超时或永久卡死（`grover n≥30`）
 - QEC 模型是解析近似，只用于"AI 能否学习配置到资源的映射"这一研究问题，不作为物理结论
-- **扩样不保证更好**：702 → 881 → 1,246 条让跨源 T-count 在 11.3%–28.3% 区间漂移；两个定向剔除消融均不能复现 11.3%
+- **扩样不保证更好**：702 → 881 → 1,266 条让跨源 T-count 在 11.3%–28.3% 区间漂移；两个定向剔除消融均不能复现 11.3%
   （详见报告 §4.9）。**"清洗子集"不是解法，唯一有效方向是提高训练侧的规模带与多样性**
 - QCircuitBench 已导入 6,236 条（≤60 比特，占库内 16,589 条的 37.6%），其余可继续按需导入
-- 统计检验已完成 Cluster Bootstrap + 配对 Wilcoxon + Friedman + Holm + 种子方差（仅 grouped 有 5 seeds）+ 图 7（误差比例 CI）；
-  多任务 / 消融 E1–E5 未开始；GNN 第一版已跑通（`scripts/train_gnn.py`，见报告 §4.7）但单 seed、702 条规模且过拟合，待按 1,246 条重跑
+- 统计检验已完成 Cluster Bootstrap + 配对 Wilcoxon + Friedman + Holm + 种子方差（仅 grouped 有 5 seeds）+ B–D 5 组训练子集重抽样 + 图 7（误差比例 CI）；
+  多任务 / 消融 E1–E5 未开始；GNN 第一版已跑通（`scripts/train_gnn.py`，见报告 §4.7）但单 seed、702 条规模且过拟合，待按 1,266 条重跑
 - **独立合成器交叉核验（实现级）已完成**：1,500 组 (θ,ε) 角度级对账，10% 内 ≥99% 一致、ε 合规 0 越界（`docs/XCHECK_INDEPENDENT_SYNTHESIS.md`，报告 §4.8）；**算法级独立仍缺**（两端同属 Ross–Selinger，Qualtran/MS QRE 未接）
 - 远程算力实测：新实例（128 核 / 503 GB / RTX 4080 SUPER）可用，但 **GPU 全程闲置**——训练是 sklearn 的 RF/GBDT/Ridge（8 核 5 seeds <10 min），
   真正需要 Linux 的只有 pyLIQTR；阶段二应选 8–16 vCPU 无 GPU，GPU 留到阶段三。详见 `docs/REMOTE_MIGRATION.md` §5b

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Build the reproducibility package: SHA-256 manifest, dataset version record, environment freeze.
 
-Writes into reproducibility/ so that a reviewer can (a) verify that the artefacts they received are
-bit-identical to the ones the manuscript reports, and (b) see the exact library versions used.
+MANIFEST.sha256 hashes every scientific artefact shipped with the manuscript, so a reviewer can run
+
+    sha256sum -c reproducibility/MANIFEST.sha256
+
+from the repository root. Machine-dependent runtime metadata is deliberately excluded: fit/predict
+timings live in ``*_timing.csv``, ``generated_utc`` lives in DATASET_VERSION.json, and ``_``-prefixed
+files are intermediate shards. Hashing those would change the manifest on every rerun even when
+every reported number is bit-identical.
 """
 
 import hashlib
@@ -26,6 +32,9 @@ INCLUDE = [
     "scripts",
 ]
 
+# Machine-dependent outputs: never part of the hashed scientific record.
+EXCLUDE_SUFFIXES = ("_timing.csv",)
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -42,12 +51,17 @@ def collect() -> list[Path]:
         if p.is_file():
             files.append(p)
         elif p.is_dir():
-            files.extend(sorted(q for q in p.rglob("*") if q.is_file() and not q.name.startswith(".")))
+            files.extend(sorted(
+                q for q in p.rglob("*")
+                if q.is_file()
+                and not q.name.startswith((".", "_"))
+                and not q.name.endswith(EXCLUDE_SUFFIXES)
+            ))
     return files
 
 
 def main() -> None:
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     files = collect()
     lines = [f"{sha256(p)}  {p.relative_to(ROOT)}" for p in files]
     (OUT / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")

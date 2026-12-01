@@ -3,6 +3,8 @@
 
 Produces, into results/evaluation/:
   feature_ablation.csv   raw / basis / full feature sets, grouped + crosssrc, rf + gbdt
+                         (6-decimal canonical form; MANIFEST.sha256 hashes this file)
+  feature_ablation_timing.csv  machine-dependent fit/predict timings; excluded from MANIFEST.sha256
   zero_handling.csv      zero-T-count policy audit: counts per split, zero-class precision/recall
   shift_audit.csv        per-feature two-sample KS between MQT Bench (train) and QCircuitBench (test)
   config_grid.json       the exact Cartesian grid behind the 27 physical records per circuit
@@ -207,6 +209,15 @@ def main():
     print("config grid:", cfg["n_combinations"], flush=True)
 
     ab = run_ablation(df)
+    # Keep the hashed scientific table deterministic: machine-dependent timings are archived
+    # separately, and metric columns are canonicalised to 6 decimals so that BLAS-level jitter
+    # cannot change the artefact bytes between two otherwise identical runs.
+    timing_cols = [c for c in ("fit_seconds", "predict_ms_per_1k") if c in ab.columns]
+    key_cols = [c for c in ("protocol", "target", "featureset", "model") if c in ab.columns]
+    ab[key_cols + timing_cols].to_csv(EVAL / "feature_ablation_timing.csv", index=False)
+    ab = ab.drop(columns=timing_cols)
+    float_cols = ab.select_dtypes(include="float").columns
+    ab[float_cols] = ab[float_cols].round(6)
     ab.to_csv(EVAL / "feature_ablation.csv", index=False)
 
     ze = run_zero_audit(df)
