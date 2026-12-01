@@ -22,8 +22,19 @@ Scopus Q1, 中科院 3 区 (大类) / 4 区 (小类). Indexed ESCI + Scopus (not
     j@metastrategy.ltd
   - Third author (Ernest Zheng) removed at the author's instruction (2026-12-01);
     no author-contribution statement in the body needed updating.
-- [x] No ORCID — author confirmed none (2026-12-01).
-- [x] Confirmed 2026-11-11: HKUST / HKUST-GZ is in **ACM Open** → OA fee **$0** (free).
+- [ ] **ORCID is MANDATORY at submission.** ACM TQC author guidelines (verified
+      2026-12-01): "All submitting authors are required to provide an ORCID at
+      the time of manuscript submission."
+      - [x] Corresponding author Yuanyuan Fang: ORCID iD
+        **0009-0004-1542-9296** (provided 2026-12-01), embedded in
+        `manuscript.tex` via `\orcid{}`; must also be entered in ScholarOne.
+      - [ ] Co-author ZHANG ZHENYU: ORCID still needed — required at
+        submission per guidelines (mandatory for all authors at production).
+        Register free at https://orcid.org and provide the iD.
+- [x] Confirmed 2026-11-11: HKUST / HKUST-GZ is in **ACM Open** → OA fee **$0**
+      (free). ACM's temporary 2026 APC subsidy ends 2027-01-01, but ACM Open
+      participation still waives the APC entirely; re-verify the institution is
+      listed at https://libraries.acm.org/acmopen/open-participants.
 - [x] Single-blind: keep author names. (No anonymous toggle needed for ACM TQC.)
 
 ## 2. Venue & formatting  (DONE for ACM TQC)

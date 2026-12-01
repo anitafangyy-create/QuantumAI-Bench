@@ -117,6 +117,10 @@ def main() -> int:
     if not tex:
         problems.append(f"manuscript missing: {tex_path}")
     else:
+        # ACM TQC requires the submitting author's ORCID at submission.
+        if "\\orcid{0009-0004-1542-9296}" not in tex:
+            problems.append(
+                "corresponding-author ORCID 0009-0004-1542-9296 missing from tex")
         exp06 = V2RES / "EXP06_family_isolation_v2_20261130" / "family_isolation_metrics.csv"
         if not exp06.exists():
             problems.append("EXP-06 frozen CSV missing")
@@ -353,6 +357,21 @@ def main() -> int:
                 if norm(frag) in flat_norm:
                     problems.append(
                         f"PDF still carries a retracted claim ({frag})")
+            # acmart renders \orcid{} as a linked icon, not extractable text,
+            # so verify the hyperlink annotation URI rather than page text.
+            reader = PdfReader(str(pdf))
+            orcid_uris = []
+            for page in reader.pages:
+                for ann in page.get("/Annots", []):
+                    obj = ann.get_object()
+                    if obj.get("/Subtype") == "/Link":
+                        uri = obj.get("/A", {}).get("/URI", "")
+                        if uri:
+                            orcid_uris.append(str(uri))
+            if not any("orcid.org/0009-0004-1542-9296" in u.lower()
+                       for u in orcid_uris):
+                problems.append(
+                    "PDF missing ORCID link https://orcid.org/0009-0004-1542-9296")
 
     if problems:
         print("FAIL:")
