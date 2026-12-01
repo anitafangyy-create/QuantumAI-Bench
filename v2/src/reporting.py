@@ -504,6 +504,24 @@ def collect_results() -> dict:
         }
         sources["cost_timing_exp09"] = d09t.name
 
+    # ---- EXP-09b break-even band: envelope over timing conventions ----
+    d09b = _latest("EXP09b")
+    if d09b and (d09b / "metrics.json").exists():
+        m9b = json.loads((d09b / "metrics.json").read_text())
+        out["break_even_band_exp09b"] = {
+            "source": d09b.name,
+            "envelope_N1_vs_A_full": [
+                {"model": r["model"], "surrogate": r["surrogate"],
+                 "K_range": r["K_range"],
+                 "n_conventions": int(r["n_combinations"])}
+                for r in m9b["envelope_N1_vs_A_full"]],
+            "conventions": ["EXP-01 batch fit/predict (per-row inference)",
+                            "EXP-09 repeat timing p10/median/p90 "
+                            "(per-call inference)"],
+            "caveat": m9b["caveat"],
+        }
+        sources["break_even_band_exp09b"] = d09b.name
+
     # ---- EXP-10 bootstrap CIs and LOSO OOD reference ----
     d10 = _latest("EXP10")
     if d10 and (d10 / "metrics.json").exists():
@@ -690,15 +708,18 @@ def generate_tables(results: dict) -> list[Path]:
     outdir.mkdir(parents=True, exist_ok=True)
     written = []
 
-    def latex_table(df: pd.DataFrame, caption: str, label: str, digits: int = 3) -> str:
+    def latex_table(df: pd.DataFrame, caption: str, label: str, digits: int = 3,
+                    small: bool = False) -> str:
         d = df.copy()
         for col in d.select_dtypes(include="number").columns:
             d[col] = d[col].map(lambda v: f"{v:.{digits}f}" if pd.notna(v) else "--")
         cols = "l" * len(d.columns)
         head = " & ".join(str(c).replace("_", r"\_") for c in d.columns) + r" \\"
-        body = "\n".join(" & ".join(str(v) for v in row) + r" \\"
+        body = "\n".join(" & ".join(str(v).replace("_", r"\_") for v in row) + r" \\"
                          for row in d.astype(str).values)
+        sizing = ("\\small\n\\setlength{\\tabcolsep}{4pt}\n" if small else "")
         return (r"\begin{table}[htbp]" + "\n" + r"\centering" + "\n"
+                + sizing
                 + f"\\caption{{{caption}}}\n\\label{{{label}}}\n"
                 + r"\begin{tabular}{" + cols + "}\n\\toprule\n" + head
                 + "\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
@@ -715,7 +736,6 @@ def generate_tables(results: dict) -> list[Path]:
         ("EXP04", "break_even_summary.csv", "Observed break-even (C\\_raw = raw22, C\\_full = full28)", "tab:v2-breakeven"),
         ("EXP05", "sensitivity_metrics.csv", "Physical-resource sensitivity", "tab:v2-physical"),
         ("EXP05", "physical_consistency.csv", "Physical model consistency checks", "tab:v2-consistency"),
-        ("EXP06", "family_isolation_metrics.csv", "Family-isolation few-shot adaptation", "tab:v2-family"),
         ("EXP07", "ablation_table.csv", "Feature-group ablation, raw22 tier", "tab:v2-ablation"),
         ("EXP07", "permutation_importance.csv", "Held-out permutation importance", "tab:v2-perm"),
         ("EXP08", "conformal_intervals.csv", "Split-conformal intervals and upper bounds", "tab:v2-conformal"),
@@ -727,7 +747,6 @@ def generate_tables(results: dict) -> list[Path]:
         ("EXP11", "conformal_crosssrc.csv", "Fresh-corpus conformal intervals", "tab:v2-crossconformal"),
         ("EXP12", "incremental_metrics.csv", "Scale-controlled nested feature ablation, synthesis-free descriptors only (M0--M4)", "tab:v2-scale"),
         ("EXP14", "topk_regret_summary.csv", "Top-K configuration selection regret", "tab:v2-topk"),
-        ("EXP15", "cross_source_matrix.csv", "Three-source cross-transfer matrix", "tab:v2-thirdsrc"),
         ("EXP13", "worst_case_analysis.csv", "Physical-resource group reliability worst case", "tab:v2-reliability"),
     ]
     for prefix, fname, caption, label in mapping:
@@ -785,6 +804,108 @@ def generate_tables(results: dict) -> list[Path]:
         p.write_text(latex_table(
             df, "Feature-group ablation GPU supplement: XGBoost / CUDA MLP",
             "tab:v2-ablation-gpu"))
+        written.append(p)
+
+    # --- Family-isolation adaptation, aggregated over seeds and ratios -------
+    # The raw EXP-06 table is 1840 rows (20 seeds x 5 models x 4 methods x
+    # 7 ratios); dumping it in the paper hid the fact that "mean adapted error"
+    # pools ratios. This table states, per model and method, the pooled mean,
+    # the range across calibration ratios, and the seed dispersion.
+    fam = _read(_latest("EXP06"), "family_isolation_metrics.csv")
+    if fam is not None and len(fam):
+        rows = []
+        for model in sorted(fam.model.unique()):
+            for method in ("zero_shot", "mixed_source",
+                           "target_augmentation", "target_only"):
+                s = fam[(fam.model == model) & (fam.method == method)]
+                if not len(s):
+                    continue
+                per_ratio = s.groupby("calibration_ratio").mdale_clipped.mean()
+                rows.append({
+                    "model": model, "method": method,
+                    "mdale_clip_mean": round(float(s.mdale_clipped.mean()), 3),
+                    "ratio_lo": None if method == "zero_shot"
+                    else round(float(per_ratio.min()), 3),
+                    "ratio_hi": None if method == "zero_shot"
+                    else round(float(per_ratio.max()), 3),
+                    "seed_sd": round(float(s.groupby("seed").mdale_clipped.mean().std()), 3),
+                    "n_ratios": str(0 if method == "zero_shot" else len(per_ratio)),
+                    "n_runs": str(len(s)),
+                })
+        p = outdir / "tab-v2-family.tex"
+        p.write_text(latex_table(
+            pd.DataFrame(rows),
+            "Family-isolation adaptation on the \\texttt{raw22} tier, aggregated over "
+            "20 seeds. \\emph{Mean} pools all calibration ratios within a method; "
+            "\\emph{ratio lo--hi} is the span of the per-ratio means and shows how "
+            "much that pooling hides; \\emph{seed SD} is the dispersion of the "
+            "per-seed mean.",
+            "tab:v2-family", small=True))
+        written.append(p)
+
+    # --- Third-source matrix: all five source pairs, both feature tiers -----
+    mat = _read(_latest("EXP15"), "matrix_summary.csv")
+    raw15 = _read(_latest("EXP15"), "cross_source_matrix.csv")
+    if mat is not None and len(mat):
+        ncirc = {}
+        if raw15 is not None and "n_test_circuits" in raw15:
+            ncirc = (raw15.groupby(["pair", "feature_tier"]).n_test_circuits
+                     .median().to_dict())
+        df = mat[["pair", "feature_tier"]].copy()
+        df["n_test"] = [
+            str(int(ncirc[(r.pair, r.feature_tier)]))
+            if (r.pair, r.feature_tier) in ncirc else "--"
+            for r in mat.itertuples()]
+        # MdAPE varies over five orders of magnitude, so it gets one decimal;
+        # the dex-scale columns keep three. Pre-formatting them as strings keeps
+        # the shared formatter from flattening them.
+        df["MdAPE"] = [f"{v:.1f}" for v in mat.mdape_pct_median]
+        df["MdAPE range"] = [f"{lo:.1f}--{hi:.1f}"
+                             for lo, hi in zip(mat.mdape_pct_min, mat.mdape_pct_max)]
+        df["MdALE_clip"] = [f"{v:.3f}" for v in mat.mdale_clipped_median]
+        df["F10"] = [f"{v:.3f}" for v in mat.f10_rate_median]
+        df["U10"] = [f"{v:.3f}" for v in mat.u10_rate_median]
+        p = outdir / "tab-v2-thirdsrc.tex"
+        p.write_text(latex_table(
+            df,
+            "Third-corpus cross-transfer matrix (EXP-15): every off-diagonal source "
+            "pair, both feature tiers, three back-ends (ridge/RF/HGB). MdAPE is the "
+            "median over back-ends with the min--max span beside it; the direction "
+            "of transfer matters more than the tier average.",
+            "tab:v2-thirdsrc", small=True))
+        written.append(p)
+
+    # --- Break-even band (EXP-09b) ------------------------------------------
+    env9b = _read(_latest("EXP09b"), "break_even_envelope.csv")
+    if env9b is not None and len(env9b):
+        rows = []
+        for model in sorted(env9b.model.unique()):
+            row = {"model": model}
+            for surro, tag in (("C_surrogate_raw", "raw22"),
+                              ("C_surrogate_full", "full28")):
+                for amort, horizon in ((1, "N1"), (10, "N10")):
+                    sel = env9b[(env9b.model == model)
+                                & (env9b.surrogate == surro)
+                                & (env9b.baseline == "A_full")
+                                & (env9b.amortisation_N == amort)]
+                    row[f"{tag}_{horizon}"] = (sel.K_range.iloc[0]
+                                               if len(sel) else "--")
+            reuse = env9b[(env9b.model == model)
+                          & (env9b.baseline == "B_reuse")
+                          & (env9b.amortisation_N == 1)]
+            row["vs_reuse_N1"] = (reuse.K_range.iloc[0] if len(reuse) else "--")
+            rows.append(row)
+        p = outdir / "tab-v2-breakeven-band.tex"
+        p.write_text(latex_table(
+            pd.DataFrame(rows),
+            "Break-even as a band (EXP-09b). Each cell is the min--max over four "
+            "defensible timing conventions (EXP-01 batch medians vs EXP-09 "
+            "repeat-timing percentiles, times per-row vs per-call inference); "
+            "pipeline stage costs are held at their EXP-04 medians, so the band "
+            "is a lower bound on the true spread. Columns give the workload $K$ "
+            "at which the surrogate beats full FTRE at $N=1$ and $N=10$ training "
+            "amortisation, and whether it ever beats decomposition reuse.",
+            "tab:v2-breakeven-band", small=True))
         written.append(p)
 
     (V2 / "paper" / "main_results.yaml").write_text(

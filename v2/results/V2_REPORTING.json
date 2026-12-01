@@ -11,7 +11,6 @@
     "v2/paper/tables/tab-v2-breakeven.tex",
     "v2/paper/tables/tab-v2-physical.tex",
     "v2/paper/tables/tab-v2-consistency.tex",
-    "v2/paper/tables/tab-v2-family.tex",
     "v2/paper/tables/tab-v2-ablation.tex",
     "v2/paper/tables/tab-v2-perm.tex",
     "v2/paper/tables/tab-v2-conformal.tex",
@@ -23,10 +22,12 @@
     "v2/paper/tables/tab-v2-crossconformal.tex",
     "v2/paper/tables/tab-v2-scale.tex",
     "v2/paper/tables/tab-v2-topk.tex",
-    "v2/paper/tables/tab-v2-thirdsrc.tex",
     "v2/paper/tables/tab-v2-reliability.tex",
     "v2/paper/tables/tab-v2-family-gpu.tex",
     "v2/paper/tables/tab-v2-ablation-gpu.tex",
+    "v2/paper/tables/tab-v2-family.tex",
+    "v2/paper/tables/tab-v2-thirdsrc.tex",
+    "v2/paper/tables/tab-v2-breakeven-band.tex",
     "v2/paper/main_results.yaml"
   ],
   "collected_figures": [
@@ -3737,6 +3738,88 @@
         }
       ],
       "caveat": "Repeated timing on the EXP-01 cross-source split (train MQT, test QCB, T-count, full28). Fit repeats refit on the same 34,182-row training set; predict repeats slice the first K test rows; serialisation pickles the fitted back-end. Stage times reuse EXP-04 medians and repeat distribution. Offline cost covers feature preparation, fit and serialisation; online cost covers parse, feature, model load and the K-config batch prediction. The CPU MLP variant forces the torch device to CPU; ridge/RF/HGB/XGB are CPU estimators by construction. Timings are host-dependent and must not be read as hardware-execution time for the physical resource estimation itself."
+    },
+    "break_even_band_exp09b": {
+      "source": "EXP09b_break_even_band_v2_20261201",
+      "envelope_N1_vs_A_full": [
+        {
+          "model": "hgb",
+          "surrogate": "C_surrogate_full",
+          "K_range": "17--22",
+          "n_conventions": 4
+        },
+        {
+          "model": "hgb",
+          "surrogate": "C_surrogate_raw",
+          "K_range": "16--21",
+          "n_conventions": 4
+        },
+        {
+          "model": "mlp_gpu",
+          "surrogate": "C_surrogate_full",
+          "K_range": "18--20",
+          "n_conventions": 4
+        },
+        {
+          "model": "mlp_gpu",
+          "surrogate": "C_surrogate_raw",
+          "K_range": "17--19",
+          "n_conventions": 4
+        },
+        {
+          "model": "mlp_gpu_cpu",
+          "surrogate": "C_surrogate_full",
+          "K_range": "none<=150",
+          "n_conventions": 3
+        },
+        {
+          "model": "mlp_gpu_cpu",
+          "surrogate": "C_surrogate_raw",
+          "K_range": "none<=150",
+          "n_conventions": 3
+        },
+        {
+          "model": "rf",
+          "surrogate": "C_surrogate_full",
+          "K_range": "18--24",
+          "n_conventions": 4
+        },
+        {
+          "model": "rf",
+          "surrogate": "C_surrogate_raw",
+          "K_range": "17--22",
+          "n_conventions": 4
+        },
+        {
+          "model": "ridge",
+          "surrogate": "C_surrogate_full",
+          "K_range": "3--3",
+          "n_conventions": 4
+        },
+        {
+          "model": "ridge",
+          "surrogate": "C_surrogate_raw",
+          "K_range": "2--2",
+          "n_conventions": 4
+        },
+        {
+          "model": "xgb",
+          "surrogate": "C_surrogate_full",
+          "K_range": "9--11",
+          "n_conventions": 4
+        },
+        {
+          "model": "xgb",
+          "surrogate": "C_surrogate_raw",
+          "K_range": "8--10",
+          "n_conventions": 4
+        }
+      ],
+      "conventions": [
+        "EXP-01 batch fit/predict (per-row inference)",
+        "EXP-09 repeat timing p10/median/p90 (per-call inference)"
+      ],
+      "caveat": "Break-even is a modelled estimate, not an end-to-end measurement. Pipeline stage costs are EXP-04 medians measured in a separate timing run and are held fixed here, so the reported interval bounds only the training/inference component of the uncertainty -- not host, stage costs, or surrogate accuracy. Training and inference each enter under two conventions (EXP-01 batch medians vs EXP-09 repeat-timing percentiles), and the envelope spans all of them."
     },
     "ood_ci_exp10": {
       "source": "EXP10_ood_ci_v2_20261125",
@@ -30666,6 +30749,7 @@
       "conformal_exp08_gpu": "EXP08_conformal_gpu_v2_20261125",
       "real_cost_exp09": "EXP09_cost_real_v2_20261125",
       "cost_timing_exp09": "EXP09_cost_timing_v2_20261130",
+      "break_even_band_exp09b": "EXP09b_break_even_band_v2_20261201",
       "ood_ci_exp10": "EXP10_ood_ci_v2_20261125",
       "epsilon_sensitivity_exp11": "EXP11_gap_closure_v2_20261125",
       "conformal_grid_extra_exp11": "EXP11_gap_closure_v2_20261125",

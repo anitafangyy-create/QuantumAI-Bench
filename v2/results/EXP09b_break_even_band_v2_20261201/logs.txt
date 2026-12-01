@@ -1,0 +1,40 @@
+05:01:48 EXP-04 stage medians: parse_time=0.00449, transpile_time=0.00561, raw_feature_time=0.01404, decompose_time=0.08670, accounting_time=0.00002
+05:01:48 timing inputs:
+      model  n_test_rows       fit        infer               source
+        hgb     168372.0  1.595394 2.832794e-06         EXP-01 batch
+    mlp_gpu     168372.0  1.414680 4.797110e-07         EXP-01 batch
+         rf     168372.0  1.395309 1.948049e-06         EXP-01 batch
+      ridge     168372.0  0.101769 8.911917e-07         EXP-01 batch
+        xgb     168372.0  0.702113 1.405617e-06         EXP-01 batch
+        hgb          NaN  1.349016 4.771286e-05    EXP-09 repeat p10
+        hgb          NaN  1.473710 4.804831e-05 EXP-09 repeat median
+        hgb          NaN  1.744691 5.013604e-05    EXP-09 repeat p90
+    mlp_gpu          NaN  1.403536 4.415405e-06    EXP-09 repeat p10
+    mlp_gpu          NaN  1.559254 4.504410e-06 EXP-09 repeat median
+    mlp_gpu          NaN  1.586102 4.840324e-06    EXP-09 repeat p90
+mlp_gpu_cpu          NaN 34.304814 3.508649e-05    EXP-09 repeat p10
+mlp_gpu_cpu          NaN 39.450563 4.351832e-05 EXP-09 repeat median
+mlp_gpu_cpu          NaN 40.883485 5.071890e-04    EXP-09 repeat p90
+         rf          NaN  1.787578 6.143212e-04    EXP-09 repeat p10
+         rf          NaN  1.823350 6.348184e-04 EXP-09 repeat median
+         rf          NaN  1.878545 7.049418e-04    EXP-09 repeat p90
+      ridge          NaN  0.120228 2.412473e-05    EXP-09 repeat p10
+      ridge          NaN  0.121711 2.439210e-05 EXP-09 repeat median
+      ridge          NaN  0.125904 2.476546e-05    EXP-09 repeat p90
+        xgb          NaN  0.641814 2.885880e-05    EXP-09 repeat p10
+        xgb          NaN  0.674720 2.903444e-05 EXP-09 repeat median
+        xgb          NaN  0.813441 2.956283e-05    EXP-09 repeat p90
+05:01:49 envelope, N=1, baseline A_full:
+      model  amortisation_N baseline        surrogate  K_min  K_max  n_combinations  n_never  never_breaks_even_within_K   K_range
+        hgb               1   A_full C_surrogate_full   17.0   22.0               4        0                       False    17--22
+        hgb               1   A_full  C_surrogate_raw   16.0   21.0               4        0                       False    16--21
+    mlp_gpu               1   A_full C_surrogate_full   18.0   20.0               4        0                       False    18--20
+    mlp_gpu               1   A_full  C_surrogate_raw   17.0   19.0               4        0                       False    17--19
+mlp_gpu_cpu               1   A_full C_surrogate_full    NaN    NaN               3        3                        True none<=150
+mlp_gpu_cpu               1   A_full  C_surrogate_raw    NaN    NaN               3        3                        True none<=150
+         rf               1   A_full C_surrogate_full   18.0   24.0               4        0                       False    18--24
+         rf               1   A_full  C_surrogate_raw   17.0   22.0               4        0                       False    17--22
+      ridge               1   A_full C_surrogate_full    3.0    3.0               4        0                       False      3--3
+      ridge               1   A_full  C_surrogate_raw    2.0    2.0               4        0                       False      2--2
+        xgb               1   A_full C_surrogate_full    9.0   11.0               4        0                       False     9--11
+        xgb               1   A_full  C_surrogate_raw    8.0   10.0               4        0                       False     8--10

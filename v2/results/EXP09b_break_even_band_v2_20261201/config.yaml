@@ -1,0 +1,20 @@
+config:
+  K_max: 150
+  amortisation:
+  - 1
+  - 10
+  - 100
+  - 1000
+  quantiles:
+    p10: 0.1
+    median: 0.5
+    p90: 0.9
+  predict_K: 150
+  stage_source: EXP-04 medians (fixed)
+  fit_sources:
+  - EXP-01 batch
+  - EXP-09 repeat
+  infer_sources:
+  - EXP-01 per-row
+  - EXP-09 per-call
+stage: EXP-09b
