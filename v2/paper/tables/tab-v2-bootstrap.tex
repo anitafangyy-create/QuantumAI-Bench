@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\caption{Circuit-cluster bootstrap 95% intervals}
+\label{tab:v2-bootstrap}
+\begin{tabular}{llllllll}
+\toprule
+protocol & model & metric & n\_boot & cluster & estimate & ci\_lower & ci\_upper \\
+\midrule
+crosssrc & hgb & mdale & 2000.000 & circuit_id & 0.242 & 0.242 & 0.360 \\
+crosssrc & hgb & mdale_clipped & 2000.000 & circuit_id & 0.242 & 0.242 & 0.360 \\
+crosssrc & hgb & mdape_pct & 2000.000 & circuit_id & 42.703 & 42.703 & 74.790 \\
+crosssrc & hgb & f10_rate & 2000.000 & circuit_id & 0.195 & 0.189 & 0.200 \\
+crosssrc & mlp_gpu & mdale & 2000.000 & circuit_id & 1.588 & 1.587 & 1.588 \\
+crosssrc & mlp_gpu & mdale_clipped & 2000.000 & circuit_id & 1.587 & 1.586 & 1.588 \\
+crosssrc & mlp_gpu & mdape_pct & 2000.000 & circuit_id & 1476.542 & 1045.839 & 2007.568 \\
+crosssrc & mlp_gpu & f10_rate & 2000.000 & circuit_id & 0.736 & 0.728 & 0.744 \\
+crosssrc & rf & mdale & 2000.000 & circuit_id & 0.283 & 0.124 & 0.343 \\
+crosssrc & rf & mdale_clipped & 2000.000 & circuit_id & 0.283 & 0.124 & 0.343 \\
+crosssrc & rf & mdape_pct & 2000.000 & circuit_id & 74.200 & 33.053 & 96.394 \\
+crosssrc & rf & f10_rate & 2000.000 & circuit_id & 0.291 & 0.282 & 0.299 \\
+crosssrc & ridge & mdale & 2000.000 & circuit_id & 2.823 & 2.823 & 2.823 \\
+crosssrc & ridge & mdale_clipped & 2000.000 & circuit_id & 2.823 & 2.823 & 2.823 \\
+crosssrc & ridge & mdape_pct & 2000.000 & circuit_id & 66490.609 & 66490.609 & 66490.609 \\
+crosssrc & ridge & f10_rate & 2000.000 & circuit_id & 0.963 & 0.959 & 0.967 \\
+crosssrc & xgb & mdale & 2000.000 & circuit_id & 0.350 & 0.180 & 0.490 \\
+crosssrc & xgb & mdale_clipped & 2000.000 & circuit_id & 0.350 & 0.180 & 0.490 \\
+crosssrc & xgb & mdape_pct & 2000.000 & circuit_id & 124.039 & 41.111 & 208.853 \\
+crosssrc & xgb & f10_rate & 2000.000 & circuit_id & 0.373 & 0.364 & 0.382 \\
+\bottomrule
+\end{tabular}
+\end{table}

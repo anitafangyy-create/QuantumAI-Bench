@@ -1,0 +1,51 @@
+\begin{table}[htbp]
+\centering
+\caption{Few-shot calibration gains by feature tier}
+\label{tab:v2-adapt}
+\begin{tabular}{lllllllll}
+\toprule
+feature\_tier & calibration\_ratio & method & model & mdale\_clipped\_zero\_shot & mdale\_clipped\_adapted & delta\_mdale\_clipped & relative\_improvement\_pct & sd\_across\_seeds \\
+\midrule
+full28 & 0.010 & mixed_source & hgb & 0.242 & 0.003 & 0.239 & 98.923 & 0.001 \\
+full28 & 0.010 & mixed_source & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.010 & mixed_source & xgb & 0.180 & 0.002 & 0.178 & 98.880 & 0.000 \\
+full28 & 0.010 & target_augmentation & hgb & 0.242 & 0.001 & 0.241 & 99.490 & 0.000 \\
+full28 & 0.010 & target_augmentation & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.010 & target_augmentation & xgb & 0.180 & 0.001 & 0.179 & 99.558 & 0.000 \\
+full28 & 0.010 & target_only & hgb & 0.242 & 0.000 & 0.241 & 99.801 & 0.000 \\
+full28 & 0.010 & target_only & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.010 & target_only & xgb & 0.180 & 0.000 & 0.180 & 99.957 & 0.000 \\
+full28 & 0.050 & mixed_source & hgb & 0.242 & 0.001 & 0.241 & 99.451 & 0.000 \\
+full28 & 0.050 & mixed_source & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.050 & mixed_source & xgb & 0.180 & 0.001 & 0.179 & 99.531 & 0.000 \\
+full28 & 0.050 & target_augmentation & hgb & 0.242 & 0.001 & 0.241 & 99.753 & 0.000 \\
+full28 & 0.050 & target_augmentation & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.050 & target_augmentation & xgb & 0.180 & 0.000 & 0.179 & 99.810 & 0.000 \\
+full28 & 0.050 & target_only & hgb & 0.242 & 0.000 & 0.242 & 99.985 & 0.000 \\
+full28 & 0.050 & target_only & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.050 & target_only & xgb & 0.180 & 0.000 & 0.180 & 99.989 & 0.000 \\
+full28 & 0.100 & mixed_source & hgb & 0.242 & 0.001 & 0.241 & 99.667 & 0.000 \\
+full28 & 0.100 & mixed_source & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.100 & mixed_source & xgb & 0.180 & 0.001 & 0.179 & 99.603 & 0.000 \\
+full28 & 0.100 & target_augmentation & hgb & 0.242 & 0.000 & 0.242 & 99.887 & 0.000 \\
+full28 & 0.100 & target_augmentation & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.100 & target_augmentation & xgb & 0.180 & 0.000 & 0.179 & 99.861 & 0.000 \\
+full28 & 0.100 & target_only & hgb & 0.242 & 0.000 & 0.242 & 99.977 & 0.000 \\
+full28 & 0.100 & target_only & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.100 & target_only & xgb & 0.180 & 0.000 & 0.180 & 99.992 & 0.000 \\
+full28 & 0.200 & mixed_source & hgb & 0.242 & 0.001 & 0.241 & 99.743 & 0.000 \\
+full28 & 0.200 & mixed_source & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.200 & mixed_source & xgb & 0.180 & 0.000 & 0.179 & 99.825 & 0.000 \\
+full28 & 0.200 & target_augmentation & hgb & 0.242 & 0.000 & 0.242 & 99.927 & 0.000 \\
+full28 & 0.200 & target_augmentation & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.200 & target_augmentation & xgb & 0.180 & 0.000 & 0.180 & 99.906 & 0.000 \\
+full28 & 0.200 & target_only & hgb & 0.242 & 0.000 & 0.242 & 99.976 & 0.000 \\
+full28 & 0.200 & target_only & rf & 0.083 & 0.000 & 0.083 & 100.000 & 0.000 \\
+full28 & 0.200 & target_only & xgb & 0.180 & 0.000 & 0.180 & 99.994 & 0.000 \\
+raw22 & 0.010 & mixed_source & hgb & 0.549 & 0.031 & 0.518 & 94.391 & 0.007 \\
+raw22 & 0.010 & mixed_source & rf & 0.417 & 0.000 & 0.417 & 100.000 & 0.000 \\
+raw22 & 0.010 & mixed_source & xgb & 0.696 & 0.018 & 0.677 & 97.360 & 0.005 \\
+raw22 & 0.010 & target_augmentation & hgb & 0.549 & 0.019 & 0.529 & 96.514 & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}

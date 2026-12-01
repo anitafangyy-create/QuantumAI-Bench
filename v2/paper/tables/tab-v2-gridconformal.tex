@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Grid conformal intervals for ridge/rf}
+\label{tab:v2-gridconformal}
+\begin{tabular}{llllllllllllllllllllll}
+\toprule
+feature\_tier & split & target & model & holdout & n\_eval\_circuits & n\_eval\_rows & coverage & circuit\_coverage & worst\_group & worst\_group\_coverage & median\_interval\_width\_dex & p90\_interval\_width\_dex & point\_u10 & upper\_bound\_u10 & median\_upper\_to\_true & p90\_upper\_to\_true & upper\_bound\_mdale\_clipped & n\_cal\_circuits & n\_cal\_rows & conformal\_q\_log1p & calibration\_unit \\
+\midrule
+raw22 & grouped_by_circuit & physical_qubits & ridge & grid_refit & 408.000 & 60120.000 & 0.990 & 0.880 & -- & -- & 1.989 & 1.994 & 0.007 & 0.000 & 9.457 & 24.034 & 0.976 & 407.000 & 59994.000 & 2.289 & circuit_id (max residual over configurations) \\
+raw22 & grouped_by_circuit & physical_qubits & rf & grid_refit & 408.000 & 60120.000 & 0.961 & 0.890 & -- & -- & 0.795 & 0.797 & 0.003 & 0.000 & 2.497 & 2.654 & 0.397 & 407.000 & 59994.000 & 0.915 & circuit_id (max residual over configurations) \\
+raw22 & grouped_by_circuit & runtime_seconds & ridge & grid_refit & 408.000 & 60120.000 & 0.999 & 0.895 & -- & -- & 9.346 & 9.683 & 0.282 & 0.000 & 218.475 & 61682.790 & 2.339 & 407.000 & 59994.000 & 1.170 & circuit_id (max residual over configurations) \\
+raw22 & grouped_by_circuit & runtime_seconds & rf & grid_refit & 408.000 & 60120.000 & 0.977 & 0.941 & -- & -- & 0.705 & 6.957 & 0.000 & 0.000 & 1.722 & 199.792 & 0.256 & 407.000 & 59994.000 & 0.008 & circuit_id (max residual over configurations) \\
+raw22 & heldout_config_extremes & physical_qubits & ridge & grid_refit & 1358.000 & 69630.000 & 0.989 & 0.890 & -- & -- & 2.110 & 2.116 & 0.006 & 0.000 & 9.796 & 37.376 & 0.991 & 1357.000 & 69688.000 & 2.428 & circuit_id (max residual over configurations) \\
+raw22 & heldout_config_extremes & physical_qubits & rf & grid_refit & 1358.000 & 69630.000 & 0.986 & 0.905 & -- & -- & 0.921 & 0.924 & 0.000 & 0.000 & 2.874 & 5.664 & 0.459 & 1357.000 & 69688.000 & 1.060 & circuit_id (max residual over configurations) \\
+raw22 & heldout_config_extremes & runtime_seconds & ridge & grid_refit & 1358.000 & 69630.000 & 0.996 & 0.907 & -- & -- & 9.346 & 9.730 & 0.281 & 0.000 & 209.778 & 74009.793 & 2.322 & 1357.000 & 69688.000 & 1.169 & circuit_id (max residual over configurations) \\
+raw22 & heldout_config_extremes & runtime_seconds & rf & grid_refit & 1358.000 & 69630.000 & 0.995 & 0.881 & -- & -- & 8.628 & 8.706 & 0.000 & 0.000 & 34.103 & 11794.924 & 1.533 & 1357.000 & 69688.000 & 0.354 & circuit_id (max residual over configurations) \\
+full28 & grouped_by_circuit & physical_qubits & ridge & grid_refit & 408.000 & 60120.000 & 0.993 & 0.875 & -- & -- & 1.925 & 1.929 & 0.002 & 0.000 & 8.734 & 21.884 & 0.941 & 407.000 & 59994.000 & 2.215 & circuit_id (max residual over configurations) \\
+full28 & grouped_by_circuit & physical_qubits & rf & grid_refit & 408.000 & 60120.000 & 0.989 & 0.868 & -- & -- & 0.395 & 0.396 & 0.000 & 0.000 & 1.576 & 1.583 & 0.198 & 407.000 & 59994.000 & 0.455 & circuit_id (max residual over configurations) \\
+full28 & grouped_by_circuit & runtime_seconds & ridge & grid_refit & 408.000 & 60120.000 & 0.998 & 0.885 & -- & -- & 9.347 & 9.680 & 0.286 & 0.000 & 218.915 & 61707.555 & 2.340 & 407.000 & 59994.000 & 1.170 & circuit_id (max residual over configurations) \\
+full28 & grouped_by_circuit & runtime_seconds & rf & grid_refit & 408.000 & 60120.000 & 0.966 & 0.922 & -- & -- & 0.303 & 6.642 & 0.000 & 0.000 & 1.404 & 96.446 & 0.153 & 407.000 & 59994.000 & 0.004 & circuit_id (max residual over configurations) \\
+full28 & heldout_config_extremes & physical_qubits & ridge & grid_refit & 1358.000 & 69630.000 & 0.989 & 0.890 & -- & -- & 2.047 & 2.053 & 0.003 & 0.000 & 9.073 & 33.425 & 0.958 & 1357.000 & 69688.000 & 2.355 & circuit_id (max residual over configurations) \\
+full28 & heldout_config_extremes & physical_qubits & rf & grid_refit & 1358.000 & 69630.000 & 0.993 & 0.906 & -- & -- & 0.890 & 0.893 & 0.000 & 0.000 & 2.785 & 5.463 & 0.445 & 1357.000 & 69688.000 & 1.024 & circuit_id (max residual over configurations) \\
+full28 & heldout_config_extremes & runtime_seconds & ridge & grid_refit & 1358.000 & 69630.000 & 0.996 & 0.908 & -- & -- & 9.347 & 9.729 & 0.280 & 0.000 & 208.776 & 74075.544 & 2.320 & 1357.000 & 69688.000 & 1.170 & circuit_id (max residual over configurations) \\
+full28 & heldout_config_extremes & runtime_seconds & rf & grid_refit & 1358.000 & 69630.000 & 0.995 & 0.881 & -- & -- & 8.628 & 8.705 & 0.000 & 0.000 & 34.109 & 11794.924 & 1.533 & 1357.000 & 69688.000 & 0.354 & circuit_id (max residual over configurations) \\
+\bottomrule
+\end{tabular}
+\end{table}

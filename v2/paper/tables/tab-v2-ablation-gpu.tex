@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Feature-group ablation GPU supplement: XGBoost / CUDA MLP}
+\label{tab:v2-ablation-gpu}
+\begin{tabular}{llll}
+\toprule
+model & dropped\_group & mdale\_clipped & delta\_mdale\_clipped \\
+\midrule
+mlp_gpu & baseline & 0.963 & -- \\
+xgb & baseline & 0.696 & -- \\
+xgb & gate_counts & 1.271 & 0.575 \\
+mlp_gpu & gate_counts & 2.492 & 1.529 \\
+xgb & rotation_counts & 0.611 & -0.085 \\
+mlp_gpu & rotation_counts & 1.345 & 0.382 \\
+xgb & structure_graph & 0.861 & 0.166 \\
+mlp_gpu & structure_graph & 0.972 & 0.009 \\
+xgb & post_decomposition & 0.696 & 0.000 \\
+mlp_gpu & post_decomposition & 0.963 & 0.000 \\
+xgb & config & 0.888 & 0.192 \\
+mlp_gpu & config & 2.356 & 1.393 \\
+\bottomrule
+\end{tabular}
+\end{table}

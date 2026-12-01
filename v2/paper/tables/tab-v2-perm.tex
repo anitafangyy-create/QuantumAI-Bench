@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\caption{Held-out permutation importance}
+\label{tab:v2-perm}
+\begin{tabular}{llllll}
+\toprule
+feature & tier & importance\_mean & importance\_sd & repeats & baseline\_mdale\_clipped \\
+\midrule
+depth_per_qubit & structural & 0.343 & 0.006 & 5.000 & 0.549 \\
+num_qubits & structural & 0.053 & 0.000 & 5.000 & 0.549 \\
+circuit_depth & structural & 0.053 & 0.000 & 5.000 & 0.549 \\
+log_epsilon & configuration & 0.053 & 0.000 & 5.000 & 0.549 \\
+gate_count & structural & 0.053 & 0.000 & 5.000 & 0.549 \\
+cx_count & structural & 0.007 & 0.007 & 5.000 & 0.549 \\
+gate_density & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+log_p & configuration & 0.000 & 0.000 & 5.000 & 0.549 \\
+connected_components & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+graph_density & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+degree_max & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+degree_mean & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+interaction_edges & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+log_budget & configuration & 0.000 & 0.000 & 5.000 & 0.549 \\
+rz_count_orig & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+ccx_count_orig & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+tdg_count_orig & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+t_count_orig & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+multi_qubit_gates & structural & 0.000 & 0.000 & 5.000 & 0.549 \\
+gates_per_layer & structural & -0.000 & 0.000 & 5.000 & 0.549 \\
+gate_type_entropy & structural & -0.001 & 0.000 & 5.000 & 0.549 \\
+one_qubit_gates & structural & -0.009 & 0.000 & 5.000 & 0.549 \\
+largest_component & structural & -0.015 & 0.000 & 5.000 & 0.549 \\
+two_qubit_gates & structural & -0.067 & 0.000 & 5.000 & 0.549 \\
+distinct_gate_types & structural & -0.071 & 0.000 & 5.000 & 0.549 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,51 @@
+\begin{table}[htbp]
+\centering
+\caption{Top-K configuration selection regret}
+\label{tab:v2-topk}
+\begin{tabular}{llllllllllllllll}
+\toprule
+feature\_tier & split & target & model & k & n\_circuits & n\_candidates\_median & overlap\_median & overlap\_mean & ratio\_median & ratio\_mean & excess\_median & excess\_mean & excess\_p90 & hit1\_rate & spearman\_median \\
+\midrule
+full28 & grouped_by_circuit & physical_qubits & hgb & 1.000 & 815.000 & 150.000 & 1.000 & 0.640 & 1.000 & 1.001 & 0.000 & 0.001 & 0.000 & 0.640 & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & hgb & 3.000 & 815.000 & 150.000 & 0.667 & 0.612 & 1.000 & 1.018 & 0.000 & 0.018 & 0.111 & -- & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & hgb & 5.000 & 815.000 & 150.000 & 0.800 & 0.706 & 1.000 & 1.020 & 0.000 & 0.020 & 0.077 & -- & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & hgb & 10.000 & 815.000 & 150.000 & 0.800 & 0.739 & 1.000 & 1.018 & 0.000 & 0.018 & 0.050 & -- & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & mlp_gpu & 1.000 & 815.000 & 150.000 & 1.000 & 0.703 & 1.000 & 1.003 & 0.000 & 0.003 & 0.000 & 0.703 & 0.990 \\
+full28 & grouped_by_circuit & physical_qubits & mlp_gpu & 3.000 & 815.000 & 150.000 & 0.667 & 0.720 & 1.000 & 1.027 & 0.000 & 0.027 & 0.167 & -- & 0.990 \\
+full28 & grouped_by_circuit & physical_qubits & mlp_gpu & 5.000 & 815.000 & 150.000 & 0.600 & 0.639 & 1.008 & 1.065 & 0.008 & 0.065 & 0.162 & -- & 0.990 \\
+full28 & grouped_by_circuit & physical_qubits & mlp_gpu & 10.000 & 815.000 & 150.000 & 0.800 & 0.694 & 1.041 & 1.049 & 0.041 & 0.049 & 0.117 & -- & 0.990 \\
+full28 & grouped_by_circuit & physical_qubits & rf & 1.000 & 815.000 & 150.000 & 1.000 & 0.670 & 1.000 & 1.003 & 0.000 & 0.003 & 0.000 & 0.670 & 0.999 \\
+full28 & grouped_by_circuit & physical_qubits & rf & 3.000 & 815.000 & 150.000 & 0.667 & 0.646 & 1.000 & 1.005 & 0.000 & 0.005 & 0.000 & -- & 0.999 \\
+full28 & grouped_by_circuit & physical_qubits & rf & 5.000 & 815.000 & 150.000 & 0.800 & 0.673 & 1.000 & 1.006 & 0.000 & 0.006 & 0.000 & -- & 0.999 \\
+full28 & grouped_by_circuit & physical_qubits & rf & 10.000 & 815.000 & 150.000 & 1.000 & 0.793 & 1.000 & 1.007 & 0.000 & 0.007 & 0.000 & -- & 0.999 \\
+full28 & grouped_by_circuit & physical_qubits & ridge & 1.000 & 815.000 & 150.000 & 1.000 & 0.838 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 0.838 & 0.958 \\
+full28 & grouped_by_circuit & physical_qubits & ridge & 3.000 & 815.000 & 150.000 & 0.333 & 0.599 & 1.000 & 1.187 & 0.000 & 0.187 & 0.483 & -- & 0.958 \\
+full28 & grouped_by_circuit & physical_qubits & ridge & 5.000 & 815.000 & 150.000 & 0.600 & 0.641 & 1.108 & 1.126 & 0.108 & 0.126 & 0.310 & -- & 0.958 \\
+full28 & grouped_by_circuit & physical_qubits & ridge & 10.000 & 815.000 & 150.000 & 0.700 & 0.615 & 1.131 & 1.136 & 0.131 & 0.136 & 0.305 & -- & 0.958 \\
+full28 & grouped_by_circuit & physical_qubits & xgb & 1.000 & 815.000 & 150.000 & 1.000 & 0.602 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 0.602 & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & xgb & 3.000 & 815.000 & 150.000 & 0.667 & 0.551 & 1.000 & 1.018 & 0.000 & 0.018 & 0.111 & -- & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & xgb & 5.000 & 815.000 & 150.000 & 0.800 & 0.642 & 1.000 & 1.009 & 0.000 & 0.009 & 0.000 & -- & 0.995 \\
+full28 & grouped_by_circuit & physical_qubits & xgb & 10.000 & 815.000 & 150.000 & 0.800 & 0.731 & 1.000 & 1.017 & 0.000 & 0.017 & 0.046 & -- & 0.995 \\
+full28 & grouped_by_circuit & runtime_seconds & hgb & 1.000 & 815.000 & 150.000 & 1.000 & 0.650 & 1.000 & 1.108 & 0.000 & 0.108 & 0.667 & 0.650 & 0.981 \\
+full28 & grouped_by_circuit & runtime_seconds & hgb & 3.000 & 815.000 & 150.000 & 0.667 & 0.655 & 1.000 & 1.170 & 0.000 & 0.170 & 0.444 & -- & 0.981 \\
+full28 & grouped_by_circuit & runtime_seconds & hgb & 5.000 & 815.000 & 150.000 & 0.800 & 0.634 & 1.000 & 1.222 & 0.000 & 0.222 & 0.667 & -- & 0.981 \\
+full28 & grouped_by_circuit & runtime_seconds & hgb & 10.000 & 815.000 & 150.000 & 0.800 & 0.728 & 1.087 & 1.358 & 0.087 & 0.358 & 0.933 & -- & 0.981 \\
+full28 & grouped_by_circuit & runtime_seconds & mlp_gpu & 1.000 & 815.000 & 150.000 & 0.000 & 0.422 & 1.000 & 1.141 & 0.000 & 0.141 & 0.000 & 0.422 & 0.662 \\
+full28 & grouped_by_circuit & runtime_seconds & mlp_gpu & 3.000 & 815.000 & 150.000 & 0.667 & 0.596 & 1.000 & 1.284 & 0.000 & 0.284 & 0.930 & -- & 0.662 \\
+full28 & grouped_by_circuit & runtime_seconds & mlp_gpu & 5.000 & 815.000 & 150.000 & 0.600 & 0.593 & 1.000 & 1.399 & 0.000 & 0.399 & 1.200 & -- & 0.662 \\
+full28 & grouped_by_circuit & runtime_seconds & mlp_gpu & 10.000 & 815.000 & 150.000 & 0.700 & 0.664 & 1.333 & 1.661 & 0.333 & 0.661 & 1.766 & -- & 0.662 \\
+full28 & grouped_by_circuit & runtime_seconds & rf & 1.000 & 815.000 & 150.000 & 1.000 & 0.685 & 1.000 & 1.002 & 0.000 & 0.002 & 0.000 & 0.685 & 0.998 \\
+full28 & grouped_by_circuit & runtime_seconds & rf & 3.000 & 815.000 & 150.000 & 1.000 & 0.713 & 1.000 & 1.002 & 0.000 & 0.002 & 0.000 & -- & 0.998 \\
+full28 & grouped_by_circuit & runtime_seconds & rf & 5.000 & 815.000 & 150.000 & 0.800 & 0.734 & 1.000 & 1.002 & 0.000 & 0.002 & 0.000 & -- & 0.998 \\
+full28 & grouped_by_circuit & runtime_seconds & rf & 10.000 & 815.000 & 150.000 & 1.000 & 0.863 & 1.000 & 1.002 & 0.000 & 0.002 & 0.000 & -- & 0.998 \\
+full28 & grouped_by_circuit & runtime_seconds & ridge & 1.000 & 815.000 & 150.000 & 1.000 & 0.600 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 0.600 & 0.761 \\
+full28 & grouped_by_circuit & runtime_seconds & ridge & 3.000 & 815.000 & 150.000 & 0.667 & 0.688 & 1.000 & 1.069 & 0.000 & 0.069 & 0.267 & -- & 0.761 \\
+full28 & grouped_by_circuit & runtime_seconds & ridge & 5.000 & 815.000 & 150.000 & 0.800 & 0.706 & 1.133 & 1.169 & 0.133 & 0.169 & 0.480 & -- & 0.761 \\
+full28 & grouped_by_circuit & runtime_seconds & ridge & 10.000 & 815.000 & 150.000 & 0.500 & 0.572 & 1.800 & 1.623 & 0.800 & 0.623 & 1.102 & -- & 0.761 \\
+full28 & grouped_by_circuit & runtime_seconds & xgb & 1.000 & 815.000 & 150.000 & 1.000 & 0.625 & 1.000 & 1.069 & 0.000 & 0.069 & 0.000 & 0.625 & 0.987 \\
+full28 & grouped_by_circuit & runtime_seconds & xgb & 3.000 & 815.000 & 150.000 & 0.667 & 0.668 & 1.000 & 1.132 & 0.000 & 0.132 & 0.444 & -- & 0.987 \\
+full28 & grouped_by_circuit & runtime_seconds & xgb & 5.000 & 815.000 & 150.000 & 0.600 & 0.570 & 1.095 & 1.230 & 0.095 & 0.230 & 0.667 & -- & 0.987 \\
+full28 & grouped_by_circuit & runtime_seconds & xgb & 10.000 & 815.000 & 150.000 & 0.800 & 0.722 & 1.087 & 1.355 & 0.087 & 0.355 & 0.933 & -- & 0.987 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,51 @@
+\begin{table}[htbp]
+\centering
+\caption{Real-fit-time break-even by amortisation}
+\label{tab:v2-realcost}
+\begin{tabular}{lllllll}
+\toprule
+model & amortisation\_N & baseline & surrogate & break\_even\_K & real\_train\_seconds & real\_infer\_per\_row \\
+\midrule
+hgb & 1.000 & A_full & C_surrogate_raw & 19 & 1.595 & 0.000 \\
+hgb & 1.000 & A_full & C_surrogate_full & 20 & 1.595 & 0.000 \\
+hgb & 1.000 & B_reuse & C_surrogate_raw & none<=150 & 1.595 & 0.000 \\
+hgb & 1.000 & B_reuse & C_surrogate_full & none<=150 & 1.595 & 0.000 \\
+hgb & 10.000 & A_full & C_surrogate_raw & 2 & 1.595 & 0.000 \\
+hgb & 10.000 & A_full & C_surrogate_full & 4 & 1.595 & 0.000 \\
+hgb & 10.000 & B_reuse & C_surrogate_raw & none<=150 & 1.595 & 0.000 \\
+hgb & 10.000 & B_reuse & C_surrogate_full & none<=150 & 1.595 & 0.000 \\
+hgb & 100.000 & A_full & C_surrogate_raw & 1 & 1.595 & 0.000 \\
+hgb & 100.000 & A_full & C_surrogate_full & 2 & 1.595 & 0.000 \\
+hgb & 100.000 & B_reuse & C_surrogate_raw & 1 & 1.595 & 0.000 \\
+hgb & 100.000 & B_reuse & C_surrogate_full & none<=150 & 1.595 & 0.000 \\
+hgb & 1000.000 & A_full & C_surrogate_raw & 1 & 1.595 & 0.000 \\
+hgb & 1000.000 & A_full & C_surrogate_full & 2 & 1.595 & 0.000 \\
+hgb & 1000.000 & B_reuse & C_surrogate_raw & 1 & 1.595 & 0.000 \\
+hgb & 1000.000 & B_reuse & C_surrogate_full & none<=150 & 1.595 & 0.000 \\
+mlp_gpu & 1.000 & A_full & C_surrogate_raw & 17 & 1.415 & 0.000 \\
+mlp_gpu & 1.000 & A_full & C_surrogate_full & 18 & 1.415 & 0.000 \\
+mlp_gpu & 1.000 & B_reuse & C_surrogate_raw & none<=150 & 1.415 & 0.000 \\
+mlp_gpu & 1.000 & B_reuse & C_surrogate_full & none<=150 & 1.415 & 0.000 \\
+mlp_gpu & 10.000 & A_full & C_surrogate_raw & 2 & 1.415 & 0.000 \\
+mlp_gpu & 10.000 & A_full & C_surrogate_full & 3 & 1.415 & 0.000 \\
+mlp_gpu & 10.000 & B_reuse & C_surrogate_raw & none<=150 & 1.415 & 0.000 \\
+mlp_gpu & 10.000 & B_reuse & C_surrogate_full & none<=150 & 1.415 & 0.000 \\
+mlp_gpu & 100.000 & A_full & C_surrogate_raw & 1 & 1.415 & 0.000 \\
+mlp_gpu & 100.000 & A_full & C_surrogate_full & 2 & 1.415 & 0.000 \\
+mlp_gpu & 100.000 & B_reuse & C_surrogate_raw & 1 & 1.415 & 0.000 \\
+mlp_gpu & 100.000 & B_reuse & C_surrogate_full & none<=150 & 1.415 & 0.000 \\
+mlp_gpu & 1000.000 & A_full & C_surrogate_raw & 1 & 1.415 & 0.000 \\
+mlp_gpu & 1000.000 & A_full & C_surrogate_full & 2 & 1.415 & 0.000 \\
+mlp_gpu & 1000.000 & B_reuse & C_surrogate_raw & 1 & 1.415 & 0.000 \\
+mlp_gpu & 1000.000 & B_reuse & C_surrogate_full & none<=150 & 1.415 & 0.000 \\
+rf & 1.000 & A_full & C_surrogate_raw & 17 & 1.395 & 0.000 \\
+rf & 1.000 & A_full & C_surrogate_full & 18 & 1.395 & 0.000 \\
+rf & 1.000 & B_reuse & C_surrogate_raw & none<=150 & 1.395 & 0.000 \\
+rf & 1.000 & B_reuse & C_surrogate_full & none<=150 & 1.395 & 0.000 \\
+rf & 10.000 & A_full & C_surrogate_raw & 2 & 1.395 & 0.000 \\
+rf & 10.000 & A_full & C_surrogate_full & 3 & 1.395 & 0.000 \\
+rf & 10.000 & B_reuse & C_surrogate_raw & none<=150 & 1.395 & 0.000 \\
+rf & 10.000 & B_reuse & C_surrogate_full & none<=150 & 1.395 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
