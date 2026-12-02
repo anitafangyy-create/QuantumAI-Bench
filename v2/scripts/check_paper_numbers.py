@@ -117,10 +117,11 @@ def main() -> int:
     if not tex:
         problems.append(f"manuscript missing: {tex_path}")
     else:
-        # ACM TQC requires the submitting author's ORCID at submission.
-        if "\\orcid{0009-0004-1542-9296}" not in tex:
-            problems.append(
-                "corresponding-author ORCID 0009-0004-1542-9296 missing from tex")
+        # ACM TQC requires ORCIDs for all authors at submission.
+        for orcid_id in ("0009-0004-1542-9296", "0009-0008-7411-893X"):
+            if f"\\orcid{{{orcid_id}}}" not in tex:
+                problems.append(
+                    f"author ORCID {orcid_id} missing from tex")
         exp06 = V2RES / "EXP06_family_isolation_v2_20261130" / "family_isolation_metrics.csv"
         if not exp06.exists():
             problems.append("EXP-06 frozen CSV missing")
@@ -368,10 +369,12 @@ def main() -> int:
                         uri = obj.get("/A", {}).get("/URI", "")
                         if uri:
                             orcid_uris.append(str(uri))
-            if not any("orcid.org/0009-0004-1542-9296" in u.lower()
-                       for u in orcid_uris):
-                problems.append(
-                    "PDF missing ORCID link https://orcid.org/0009-0004-1542-9296")
+            for orcid_id in ("0009-0004-1542-9296", "0009-0008-7411-893X"):
+                # ORCID checksum may be a capital X; normalise both sides.
+                if not any(f"orcid.org/{orcid_id.lower()}" in u.lower()
+                           for u in orcid_uris):
+                    problems.append(
+                        f"PDF missing ORCID link https://orcid.org/{orcid_id}")
 
     if problems:
         print("FAIL:")

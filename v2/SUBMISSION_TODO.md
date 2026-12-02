@@ -28,9 +28,9 @@ Scopus Q1, 中科院 3 区 (大类) / 4 区 (小类). Indexed ESCI + Scopus (not
       - [x] Corresponding author Yuanyuan Fang: ORCID iD
         **0009-0004-1542-9296** (provided 2026-12-01), embedded in
         `manuscript.tex` via `\orcid{}`; must also be entered in ScholarOne.
-      - [ ] Co-author ZHANG ZHENYU: ORCID still needed — required at
-        submission per guidelines (mandatory for all authors at production).
-        Register free at https://orcid.org and provide the iD.
+      - [x] Co-author ZHANG ZHENYU: ORCID iD **0009-0008-7411-893X** (provided
+        2026-12-02), embedded in `manuscript.tex` via `\orcid{}`; enter in
+        ScholarOne at submission (mandatory for all authors at production).
 - [x] Confirmed 2026-11-11: HKUST / HKUST-GZ is in **ACM Open** → OA fee **$0**
       (free). ACM's temporary 2026 APC subsidy ends 2027-01-01, but ACM Open
       participation still waives the APC entirely; re-verify the institution is
